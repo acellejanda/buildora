@@ -38,7 +38,7 @@ import {
   addWorker,
   updateWorker,
   deleteWorker
-} from "../controllers/workercontroller.js";
+} from "../controllers/workforce/workercontroller.js";
 
 import {
   getProjects,
@@ -46,7 +46,7 @@ import {
   addProject,
   updateProject,
   deleteProject
-} from "../controllers/projectcontroller.js";
+} from "../controllers/project-resource/projectcontroller.js";
 
 const router = express.Router();
 

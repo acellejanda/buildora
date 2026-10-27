@@ -23,7 +23,7 @@
     SOFTWARE.
     */
 
-import { Worker } from "../models/Worker.js";
+import { Worker } from "../../models/workforce/Worker.js";
 import { UniqueConstraintError, ForeignKeyConstraintError } from "sequelize";
 
 // GET ALL WORKERS

@@ -22,7 +22,7 @@
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
     SOFTWARE.
     */
-import { Project } from "../models/Project.js";
+import { Project } from "../../models/project-resource/Project.js";
 
 // GET ALL PROJECTS
 export const getProjects = async (req, res) => {
