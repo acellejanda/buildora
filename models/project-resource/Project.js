@@ -24,91 +24,80 @@
     */
   // Firebase doesn't require predefined models.
   // Use Firestore directly in controllers or create helper functions here.
-  // Collection name: "worker"
+  // Collection name: "project"
 
- 
 import { DataTypes } from "sequelize";
-import { sequelize } from "./db.js";
+import { sequelize } from "../db.js";
 
-export const Worker = sequelize.define("Worker", {
+export const Project = sequelize.define("Project", {
   id: {
     type: DataTypes.INTEGER,
     primaryKey: true,
     autoIncrement: true
   },
 
-  user_id: {
-    type: DataTypes.INTEGER,
-    allowNull: true,
-    unique: true
-  },
-
-  worker_code: {
+  project_code: {
     type: DataTypes.STRING(30),
     allowNull: false,
     unique: true
   },
 
-  first_name: {
-    type: DataTypes.STRING(100),
+  project_name: {
+    type: DataTypes.STRING(150),
     allowNull: false
   },
 
-  middle_name: {
-    type: DataTypes.STRING(100),
-    allowNull: true
-  },
-
-  last_name: {
-    type: DataTypes.STRING(100),
-    allowNull: false
-  },
-
-  contact_number: {
-    type: DataTypes.STRING(20),
-    allowNull: true
-  },
-
-  address: {
+  description: {
     type: DataTypes.TEXT,
     allowNull: true
   },
 
-  date_of_birth: {
-    type: DataTypes.DATEONLY,
+  location: {
+    type: DataTypes.STRING(255),
     allowNull: true
   },
 
-  employment_type: {
-    type: DataTypes.ENUM(
-      "Regular",
-      "Contractual",
-      "Daily"
-    ),
-    allowNull: false,
-    defaultValue: "Daily"
+  client_name: {
+    type: DataTypes.STRING(150),
+    allowNull: true
   },
 
-  hire_date: {
+  start_date: {
     type: DataTypes.DATEONLY,
     allowNull: false
   },
 
-  employment_status: {
+  expected_end_date: {
+    type: DataTypes.DATEONLY,
+    allowNull: false
+  },
+
+  actual_end_date: {
+    type: DataTypes.DATEONLY,
+    allowNull: true
+  },
+
+  project_status: {
     type: DataTypes.ENUM(
-      "Active",
-      "Inactive",
-      "Terminated"
+      "Planning",
+      "Ongoing",
+      "On Hold",
+      "Completed",
+      "Cancelled"
     ),
     allowNull: false,
-    defaultValue: "Active"
+    defaultValue: "Planning"
+  },
+
+  project_manager_id: {
+    type: DataTypes.INTEGER,
+    allowNull: false
   }
 
 }, {
-  tableName: "workers",
+  tableName: "projects",
   timestamps: true,
   createdAt: "created_at",
   updatedAt: "updated_at"
 });
-
 export { sequelize };

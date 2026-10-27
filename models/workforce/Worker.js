@@ -24,80 +24,91 @@
     */
   // Firebase doesn't require predefined models.
   // Use Firestore directly in controllers or create helper functions here.
-  // Collection name: "project"
+  // Collection name: "worker"
 
+ 
 import { DataTypes } from "sequelize";
-import { sequelize } from "./db.js";
+import { sequelize } from "../db.js";
 
-export const Project = sequelize.define("Project", {
+export const Worker = sequelize.define("Worker", {
   id: {
     type: DataTypes.INTEGER,
     primaryKey: true,
     autoIncrement: true
   },
 
-  project_code: {
+  user_id: {
+    type: DataTypes.INTEGER,
+    allowNull: true,
+    unique: true
+  },
+
+  worker_code: {
     type: DataTypes.STRING(30),
     allowNull: false,
     unique: true
   },
 
-  project_name: {
-    type: DataTypes.STRING(150),
+  first_name: {
+    type: DataTypes.STRING(100),
     allowNull: false
   },
 
-  description: {
+  middle_name: {
+    type: DataTypes.STRING(100),
+    allowNull: true
+  },
+
+  last_name: {
+    type: DataTypes.STRING(100),
+    allowNull: false
+  },
+
+  contact_number: {
+    type: DataTypes.STRING(20),
+    allowNull: true
+  },
+
+  address: {
     type: DataTypes.TEXT,
     allowNull: true
   },
 
-  location: {
-    type: DataTypes.STRING(255),
-    allowNull: true
-  },
-
-  client_name: {
-    type: DataTypes.STRING(150),
-    allowNull: true
-  },
-
-  start_date: {
-    type: DataTypes.DATEONLY,
-    allowNull: false
-  },
-
-  expected_end_date: {
-    type: DataTypes.DATEONLY,
-    allowNull: false
-  },
-
-  actual_end_date: {
+  date_of_birth: {
     type: DataTypes.DATEONLY,
     allowNull: true
   },
 
-  project_status: {
+  employment_type: {
     type: DataTypes.ENUM(
-      "Planning",
-      "Ongoing",
-      "On Hold",
-      "Completed",
-      "Cancelled"
+      "Regular",
+      "Contractual",
+      "Daily"
     ),
     allowNull: false,
-    defaultValue: "Planning"
+    defaultValue: "Daily"
   },
 
-  project_manager_id: {
-    type: DataTypes.INTEGER,
+  hire_date: {
+    type: DataTypes.DATEONLY,
     allowNull: false
+  },
+
+  employment_status: {
+    type: DataTypes.ENUM(
+      "Active",
+      "Inactive",
+      "Terminated"
+    ),
+    allowNull: false,
+    defaultValue: "Active"
   }
 
 }, {
-  tableName: "projects",
+  tableName: "workers",
   timestamps: true,
   createdAt: "created_at",
   updatedAt: "updated_at"
 });
+
 export { sequelize };
