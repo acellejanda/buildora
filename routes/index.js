@@ -48,7 +48,10 @@ import {
   deleteProject
 } from "../controllers/project-resource/projectcontroller.js";
 
+import safetyRouter from "./safety/index.js";
+
 const router = express.Router();
+router.use(safetyRouter);
 
 // HOME
 router.get("/", homePage);
