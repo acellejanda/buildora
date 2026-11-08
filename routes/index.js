@@ -68,6 +68,8 @@ import projectResourceApi
 import projectResourceUI
   from "./project-resource/ui.js";
 
+import payrollFinanceRoutes from "./payroll-finance/index.js";
+
 const router = express.Router();
 
 // ======================================
@@ -203,5 +205,7 @@ router.use(
 // ======================================
 // EXPORT MAIN ROUTER
 // ======================================
+
+router.use("/payroll-finance", payrollFinanceRoutes);
 
 export default router;
