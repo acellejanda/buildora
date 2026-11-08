@@ -68,7 +68,10 @@ import projectResourceApi
 import projectResourceUI
   from "./project-resource/ui.js";
 
+import safetyRouter from "./safety/index.js";
+
 const router = express.Router();
+router.use(safetyRouter);
 
 // ======================================
 // HOME
