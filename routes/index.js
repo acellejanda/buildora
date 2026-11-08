@@ -80,6 +80,20 @@ router.use(safetyRouter);
 router.get("/", homePage);
 
 // ======================================
+// BUILDORA UNIFIED LOGIN
+// ======================================
+
+router.get("/login", (req, res) => {
+  return res.render("login");
+});
+
+// Redirect old Project & Resource login links
+// to the shared BUILDORA login page.
+router.get("/project-resource/login", (req, res) => {
+  return res.redirect("/login");
+});
+
+// ======================================
 // AUTHENTICATION
 // ======================================
 

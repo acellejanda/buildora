@@ -4,7 +4,24 @@ import { sequelize } from '../../models/db.js';
 import { records } from '../../models/safety/records.js';
 import { requireAuth, allowRoles } from '../../middleware/authMiddleware.js';
 const router = Router();
-router.get('/safety', (req,res) => res.render('safety/index'));
+router.get(
+  "/safety",
+  (req, res, next) => {
+
+    if (!req.session?.userId) {
+      return res.redirect("/login");
+    }
+
+    next();
+  },
+  allowRoles(
+    "Safety Officer",
+    "System Administrator"
+  ),
+  (req, res) => {
+    return res.render("safety/index");
+  }
+);
 router.use('/api/safety', requireAuth, allowRoles('System Administrator','Safety Officer'));
 router.get('/api/safety/config', (req,res) => {
  req.session.safetyToken ||= randomBytes(32).toString('hex');
