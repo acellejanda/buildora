@@ -69,8 +69,10 @@ import projectResourceUI
   from "./project-resource/ui.js";
 
 import payrollFinanceRoutes from "./payroll-finance/index.js";
+import safetyRouter from "./safety/index.js";
 
 const router = express.Router();
+router.use(safetyRouter);
 
 // ======================================
 // HOME
