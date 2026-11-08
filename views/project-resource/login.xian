@@ -1,0 +1,149 @@
+
+{{> head }}
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<body class="min-h-screen bg-slate-100 flex items-center justify-center px-4">
+
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden">
+
+    <div class="bg-[#12233f] px-8 py-8 text-center">
+      <h1 class="text-3xl font-black tracking-wide text-white">
+        BUILD<span class="text-orange-400">ORA</span>
+      </h1>
+
+      <p class="text-slate-300 text-sm mt-2">
+        Project & Resource Management
+      </p>
+    </div>
+
+    <div class="p-8">
+
+      <h2 class="text-2xl font-bold text-slate-800">
+        Welcome Back
+      </h2>
+
+      <p class="text-slate-500 text-sm mt-2">
+        Sign in to access your assigned dashboard.
+      </p>
+
+      <form id="loginForm" class="mt-7 space-y-5">
+
+        <div>
+          <label class="block mb-2 text-sm font-medium text-slate-700">
+            Email Address
+          </label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            autocomplete="username"
+            placeholder="Enter your email"
+            class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400"
+          >
+        </div>
+
+        <div>
+          <label class="block mb-2 text-sm font-medium text-slate-700">
+            Password
+          </label>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-orange-400"
+          >
+        </div>
+
+        <p
+          id="errorMessage"
+          role="alert"
+          class="hidden text-sm text-red-600 bg-red-50 p-3 rounded-lg"
+        ></p>
+
+        <button
+          id="loginButton"
+          type="submit"
+          class="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-lg transition"
+        >
+          Sign In
+        </button>
+
+      </form>
+      
+    <!-- REGISTER LINK -->
+    <div class="mt-6 text-center">
+    <p class="text-sm text-slate-500">
+        Don't have an account?
+
+        <a
+        href="/project-resource/register"
+        class="text-orange-500 font-semibold hover:text-orange-600 hover:underline ml-1"
+        >
+        Sign Up
+        </a>
+    </p>
+    </div>
+
+
+      <p class="text-center text-slate-400 text-xs mt-8">
+        BUILDORA Unified Construction Management System
+      </p>
+
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const errorMessage = document.getElementById("errorMessage");
+    const button = document.getElementById("loginButton");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      errorMessage.classList.add("hidden");
+      button.disabled = true;
+      button.textContent = "Signing in...";
+
+      try {
+        const response = await fetch("/api/login", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok || data.success === false) {
+          throw new Error(
+            data.message || "Invalid email or password."
+          );
+        }
+
+        // Let the server verify the user's database role.
+        window.location.assign("/project-resource");
+
+      } catch (error) {
+        errorMessage.textContent = error.message;
+        errorMessage.classList.remove("hidden");
+      } finally {
+        button.disabled = false;
+        button.textContent = "Sign In";
+      }
+    });
+  </script>
+
+</body>
