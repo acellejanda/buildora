@@ -24,16 +24,21 @@
     SOFTWARE.
     */
     
-import { Sequelize } from "sequelize";
+
+
+
+import { Sequelize } from 'sequelize';
 
 export const sequelize = new Sequelize(
-  "buildora_system",
-  "root",
-  "",
+  'buildora_system',
+  'root',
+  '',
   {
-    host: "localhost",
-    dialect: "mysql",
+    host: 'localhost',
+    port: 3306,
+    dialect: 'mysql',
     logging: false
-    
   }
 );
+
+
