@@ -1,0 +1,82 @@
+{{> workforce-top}}
+
+<div class="mb-6">
+  <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">
+    HR / Admin
+  </p>
+  <h1 class="mt-1 text-4xl font-black tracking-tight text-[#172630]">
+    Leave requests
+  </h1>
+  <p class="mt-1 text-slate-600">Review and record worker leave decisions.</p>
+</div>
+
+{{#if error}}
+  <div
+    role="alert"
+    class="mb-5 border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800"
+  >
+    {{error}}
+  </div>
+{{/if}}
+
+<section class="border border-[#d1cec6] bg-[#f7f6f3] p-4 sm:p-5">
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[750px] text-left text-sm">
+      <thead>
+        <tr class="border-b-2 border-[#d1cec6] text-slate-600">
+          <th class="px-2 py-3">Worker</th>
+          <th class="px-2 py-3">Dates</th>
+          <th class="px-2 py-3">Reason</th>
+          <th class="px-2 py-3">Status</th>
+          <th class="px-2 py-3">Decision</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each requests}}
+          <tr class="border-b border-[#d1cec6]">
+            <td class="px-2 py-3 font-semibold">
+              {{Worker.firstName}} {{Worker.lastName}}
+            </td>
+            <td class="px-2 py-3">{{startDate}} – {{endDate}}</td>
+            <td class="px-2 py-3">{{reason}}</td>
+            <td class="px-2 py-3">{{requestStatus}}</td>
+            <td class="px-2 py-3">
+              {{#if (eq requestStatus 'Pending')}}
+                <form
+                  method="post"
+                  action="/workforce/leave/{{id}}/status"
+                  class="flex gap-2"
+                >
+                  <button
+                    name="status"
+                    value="Approved"
+                    class="rounded border border-emerald-700 px-2 py-1 font-semibold text-emerald-700"
+                  >
+                    Approve
+                  </button>
+                  <button
+                    name="status"
+                    value="Rejected"
+                    class="rounded border border-rose-700 px-2 py-1 font-semibold text-rose-700"
+                  >
+                    Reject
+                  </button>
+                </form>
+              {{else}}
+                Reviewed
+              {{/if}}
+            </td>
+          </tr>
+        {{else}}
+          <tr>
+            <td colspan="5" class="px-2 py-10 text-center text-slate-500">
+              No leave requests have been submitted.
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{{> workforce-bottom}}

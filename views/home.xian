@@ -1,0 +1,31 @@
+{{> head }}
+<body class="min-h-screen bg-slate-100 text-slate-900">
+  <main class="mx-auto flex min-h-screen max-w-6xl flex-col px-6 py-8">
+    <header class="flex items-center justify-between">
+      <a href="/" class="inline-flex items-center gap-3 text-2xl font-black tracking-tight" aria-label="Buildora home">
+        <span class="h-8 w-2 bg-amber-400"></span>BUILDORA
+      </a>
+      <a href="/workforce" class="rounded-md bg-slate-800 px-5 py-3 font-semibold text-white hover:bg-slate-700">Open Workforce</a>
+    </header>
+
+    <section class="my-auto grid gap-10 py-16 md:grid-cols-2 md:items-center">
+      <div>
+        <p class="font-bold uppercase tracking-[0.2em] text-amber-600">Buildora workspace</p>
+        <h1 class="mt-5 text-5xl font-black leading-tight md:text-6xl">Build better, together.</h1>
+        <p class="mt-6 max-w-xl text-lg leading-8 text-slate-600">A workspace for coordinating construction projects, teams, schedules, and resources.</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/workforce" class="rounded-md bg-slate-800 px-6 py-3 font-bold text-white hover:bg-slate-700">Open Workforce</a>
+        </div>
+      </div>
+      <div class="rounded-2xl bg-slate-800 p-10 text-white shadow-xl">
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">One connected workspace</p>
+        <ul class="mt-6 space-y-4 text-lg">
+          <li>Project and resource coordination</li>
+          <li>Workforce schedules and assignments</li>
+          <li>Attendance and leave tracking</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+  {{> footer }}

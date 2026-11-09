@@ -1,0 +1,223 @@
+{{> workforce-top}}
+
+<div class="mb-6">
+  <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">
+    Workforce management
+  </p>
+  <h1 class="mt-1 text-4xl font-black tracking-tight text-[#172630]">
+    Workforce allocation
+  </h1>
+  <p class="mt-1 text-slate-600">
+    Match qualified workers to projects and keep each person's workload within capacity.
+  </p>
+</div>
+
+{{#if error}}
+  <div
+    role="alert"
+    class="mb-5 border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800"
+  >
+    {{error}}
+  </div>
+{{/if}}
+
+<form
+  method="post"
+  action="/workforce/allocations"
+  class="mb-6 border border-[#d1cec6] bg-[#f7f6f3] p-5"
+>
+  <h2 class="mb-4 text-lg font-bold">Propose an allocation</h2>
+
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <label class="text-sm font-semibold">
+      Worker
+      <select
+        name="workerId"
+        required
+        class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+      >
+        <option value="">Choose a worker</option>
+        {{#each workers}}
+          <option value="{{id}}">
+            {{lastName}}, {{firstName}}
+            {{#if skills}}
+              — {{#each skills}}{{#unless @first}}, {{/unless}}{{skillName}}{{/each}}
+            {{/if}}
+          </option>
+        {{else}}
+          <option disabled>No active workers</option>
+        {{/each}}
+      </select>
+    </label>
+
+    <label class="text-sm font-semibold">
+      Project
+      <select
+        name="projectId"
+        required
+        class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+      >
+        <option value="">Choose a project</option>
+        {{#each projects}}
+          <option value="{{id}}">{{projectCode}} — {{projectName}}</option>
+        {{else}}
+          <option disabled>No open projects</option>
+        {{/each}}
+      </select>
+    </label>
+
+    <label class="text-sm font-semibold">
+      Required skill
+      <select
+        name="skillId"
+        required
+        class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+      >
+        <option value="">Choose required skill</option>
+        {{#each skills}}
+          <option value="{{id}}">{{skillName}}</option>
+        {{/each}}
+      </select>
+    </label>
+
+    <label class="text-sm font-semibold">
+      Start date
+      <input
+        type="date"
+        name="startDate"
+        required
+        value="{{today}}"
+        class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+      >
+    </label>
+
+    <label class="text-sm font-semibold">
+      End date <span class="font-normal text-slate-500">(optional)</span>
+      <input
+        type="date"
+        name="endDate"
+        class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+      >
+    </label>
+
+    <label class="text-sm font-semibold">
+      Hours assigned
+      <input
+        type="number"
+        name="assignedHours"
+        min="1"
+        max="168"
+        step="0.5"
+        required
+        class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+      >
+    </label>
+
+    <label class="text-sm font-semibold">
+      Workload %
+      <input
+        type="number"
+        name="workload"
+        min="1"
+        max="100"
+        step="1"
+        required
+        class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+      >
+    </label>
+
+    <label class="text-sm font-semibold sm:col-span-2">
+      Notes
+      <input
+        name="notes"
+        class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+      >
+    </label>
+  </div>
+
+  <p class="mt-3 text-xs text-slate-500">
+    Allocations start as Pending. The system checks worker skills and prevents
+    overlapping pending or approved workload from exceeding 100%.
+  </p>
+  <button
+    class="mt-4 min-h-11 rounded bg-[#26343d] px-5 text-sm font-bold text-white hover:bg-[#172630]"
+  >
+    Submit allocation
+  </button>
+</form>
+
+<section class="border border-[#d1cec6] bg-[#f7f6f3] p-4 sm:p-5">
+  <h2 class="mb-3 text-xl font-bold">Allocation register</h2>
+
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[850px] text-left text-sm">
+      <thead>
+        <tr class="border-b-2 border-[#d1cec6] text-slate-600">
+          <th class="px-2 py-3">Worker</th>
+          <th class="px-2 py-3">Project</th>
+          <th class="px-2 py-3">Skill</th>
+          <th class="px-2 py-3">Dates</th>
+          <th class="px-2 py-3">Hours / load</th>
+          <th class="px-2 py-3">Status</th>
+          <th class="px-2 py-3">Review</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each allocations}}
+          <tr class="border-b border-[#d1cec6]">
+            <td class="px-2 py-3 font-semibold">
+              {{Worker.firstName}} {{Worker.lastName}}
+            </td>
+            <td class="px-2 py-3">{{project.projectName}}</td>
+            <td class="px-2 py-3">
+              {{#if requiredSkill}}{{requiredSkill}}{{else}}—{{/if}}
+            </td>
+            <td class="px-2 py-3">
+              {{startDate}} – {{#if endDate}}{{endDate}}{{else}}Ongoing{{/if}}
+            </td>
+            <td class="px-2 py-3">{{assignedHours}} h · {{workload}}%</td>
+            <td class="px-2 py-3">{{allocationStatus}}</td>
+            <td class="px-2 py-3">
+              {{#if (eq allocationStatus 'Pending')}}
+                {{#if assignmentId}}
+                  Awaiting job approval
+                {{else}}
+                  <form
+                    method="post"
+                    action="/workforce/allocations/{{id}}/status"
+                    class="flex gap-2"
+                  >
+                    <button
+                      name="status"
+                      value="Approved"
+                      class="rounded border border-emerald-700 px-2 py-1 font-semibold text-emerald-700"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      name="status"
+                      value="Rejected"
+                      class="rounded border border-rose-700 px-2 py-1 font-semibold text-rose-700"
+                    >
+                      Reject
+                    </button>
+                  </form>
+                {{/if}}
+              {{else}}
+                —
+              {{/if}}
+            </td>
+          </tr>
+        {{else}}
+          <tr>
+            <td colspan="7" class="px-2 py-10 text-center text-slate-500">
+              No workforce allocations yet.
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{{> workforce-bottom}}

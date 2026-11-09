@@ -1,0 +1,154 @@
+{{> workforce-top}}
+
+<div class="mb-6">
+  <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">
+    Workforce management
+  </p>
+  <h1 class="mt-1 text-4xl font-black tracking-tight text-[#172630]">
+    Workforce report
+  </h1>
+  <p class="mt-1 text-slate-600">
+    Daily attendance, scheduled coverage, active jobs, and approved allocations.
+  </p>
+</div>
+
+<form
+  method="get"
+  action="/workforce/reports"
+  class="mb-5 flex flex-wrap items-end gap-3 border border-[#d1cec6] bg-[#f7f6f3] p-4"
+>
+  <label class="text-sm font-semibold">
+    Report date
+    <input
+      type="date"
+      name="date"
+      value="{{date}}"
+      class="mt-1 block min-h-10 rounded border border-[#d1cec6] bg-white px-3"
+    >
+  </label>
+  <button
+    class="min-h-10 rounded border border-[#d1cec6] bg-white px-4 text-sm font-semibold hover:bg-slate-100"
+  >
+    View report
+  </button>
+  <button
+    type="button"
+    onclick="window.print()"
+    class="min-h-10 rounded bg-[#26343d] px-4 text-sm font-semibold text-white hover:bg-[#172630]"
+  >
+    Print report
+  </button>
+</form>
+
+<div class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <article class="border border-[#d1cec6] border-t-4 border-t-[#26343d] bg-[#f7f6f3] p-4">
+    <div class="text-3xl font-bold">{{workers}}</div>
+    <div class="text-sm text-slate-600">Active workforce</div>
+  </article>
+  <article class="border border-[#d1cec6] border-t-4 border-t-emerald-700 bg-[#f7f6f3] p-4">
+    <div class="text-3xl font-bold">{{counts.present}}</div>
+    <div class="text-sm text-slate-600">Present</div>
+  </article>
+  <article class="border border-[#d1cec6] border-t-4 border-t-amber-600 bg-[#f7f6f3] p-4">
+    <div class="text-3xl font-bold">{{counts.late}}</div>
+    <div class="text-sm text-slate-600">Late</div>
+  </article>
+  <article class="border border-[#d1cec6] border-t-4 border-t-rose-700 bg-[#f7f6f3] p-4">
+    <div class="text-3xl font-bold">{{counts.absent}}</div>
+    <div class="text-sm text-slate-600">Absent</div>
+  </article>
+</div>
+
+<div class="grid gap-5 xl:grid-cols-2">
+  <section class="border border-[#d1cec6] bg-[#f7f6f3] p-4">
+    <h2 class="mb-3 text-lg font-bold">Attendance · {{date}}</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-[#d1cec6] text-slate-600">
+            <th class="py-2">Worker</th>
+            <th class="py-2">Time in</th>
+            <th class="py-2">Time out</th>
+            <th class="py-2">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each attendance}}
+            <tr class="border-b border-[#d1cec6]">
+              <td class="py-2">{{Worker.firstName}} {{Worker.lastName}}</td>
+              <td class="py-2">{{time timeIn}}</td>
+              <td class="py-2">{{time timeOut}}</td>
+              <td class="py-2">{{attendanceStatus}}</td>
+            </tr>
+          {{else}}
+            <tr>
+              <td colspan="4" class="py-5 text-center text-slate-500">
+                No attendance recorded.
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="border border-[#d1cec6] bg-[#f7f6f3] p-4">
+    <h2 class="mb-3 text-lg font-bold">Scheduled coverage · {{date}}</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="border-b border-[#d1cec6] text-slate-600">
+            <th class="py-2">Worker</th>
+            <th class="py-2">Shift</th>
+            <th class="py-2">Time</th>
+            <th class="py-2">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{#each schedules}}
+            <tr class="border-b border-[#d1cec6]">
+              <td class="py-2">{{Worker.firstName}} {{Worker.lastName}}</td>
+              <td class="py-2">{{shiftType}}</td>
+              <td class="py-2">{{time startTime}}–{{time endTime}}</td>
+              <td class="py-2">{{scheduleStatus}}</td>
+            </tr>
+          {{else}}
+            <tr>
+              <td colspan="4" class="py-5 text-center text-slate-500">
+                No shifts scheduled.
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="border border-[#d1cec6] bg-[#f7f6f3] p-4">
+    <h2 class="mb-3 text-lg font-bold">Active job assignments</h2>
+    {{#each assignments}}
+      <div class="flex justify-between gap-3 border-b border-[#d1cec6] py-2 text-sm">
+        <span>{{Worker.firstName}} {{Worker.lastName}} · {{project.projectName}}</span>
+        <span>{{assignmentStatus}}</span>
+      </div>
+    {{else}}
+      <p class="py-3 text-sm text-slate-500">No active job assignments.</p>
+    {{/each}}
+  </section>
+
+  <section class="border border-[#d1cec6] bg-[#f7f6f3] p-4">
+    <h2 class="mb-3 text-lg font-bold">Approved project allocations</h2>
+    {{#each allocations}}
+      <div class="flex justify-between gap-3 border-b border-[#d1cec6] py-2 text-sm">
+        <span>{{Worker.firstName}} {{Worker.lastName}} · {{project.projectName}}</span>
+        <span>{{workload}}% · {{assignedHours}} h</span>
+      </div>
+    {{else}}
+      <p class="py-3 text-sm text-slate-500">
+        No approved allocations for this date.
+      </p>
+    {{/each}}
+  </section>
+</div>
+
+{{> workforce-bottom}}

@@ -1,0 +1,339 @@
+{{> workforce-top}}
+
+<div class="mb-6">
+  <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">
+    Workforce management
+  </p>
+  <h1 class="mt-1 text-4xl font-black tracking-tight text-[#172630]">
+    Job assignments
+  </h1>
+  <p class="mt-1 text-slate-600">
+    Check worker skills and availability, set the shift and allocation, then
+    send the job for approval.
+  </p>
+</div>
+
+{{#if error}}
+  <div
+    role="alert"
+    class="mb-4 border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800"
+  >
+    {{error}}
+  </div>
+{{/if}}
+
+{{#if message}}
+  <div
+    role="status"
+    class="mb-4 border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-800"
+  >
+    {{message}}
+  </div>
+{{/if}}
+
+<section class="mb-6 border border-[#d1cec6] bg-[#f7f6f3] p-5">
+  <h2 class="mb-4 text-lg font-bold">Assign a worker to a project</h2>
+  <form method="post" action="/workforce/assignments">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <label class="text-sm font-semibold">
+        Worker
+        <select
+          name="workerId"
+          required
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+          <option value="">Choose a worker</option>
+          {{#each workers}}
+            <option value="{{id}}">{{lastName}}, {{firstName}}</option>
+          {{else}}
+            <option value="" disabled>No active workers available</option>
+          {{/each}}
+        </select>
+      </label>
+
+      <label class="text-sm font-semibold">
+        Project
+        <select
+          name="projectId"
+          required
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+          <option value="">Choose a project</option>
+          {{#each projects}}
+            <option value="{{id}}">{{projectCode}} — {{projectName}}</option>
+          {{else}}
+            <option value="" disabled>No open projects</option>
+          {{/each}}
+        </select>
+      </label>
+
+      <label class="text-sm font-semibold">
+        Required skill
+        <select
+          name="skillId"
+          required
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+          <option value="">Choose required skill</option>
+          {{#each skills}}
+            <option value="{{id}}">{{skillName}}</option>
+          {{/each}}
+        </select>
+      </label>
+
+      <label class="text-sm font-semibold">
+        Start date
+        <input
+          type="date"
+          name="startDate"
+          required
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+      </label>
+
+      <label class="text-sm font-semibold">
+        End date <span class="font-normal text-slate-500">(optional)</span>
+        <input
+          type="date"
+          name="endDate"
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+      </label>
+
+      <label class="text-sm font-semibold">
+        Shift
+        <select
+          name="shiftType"
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+          <option>Morning</option>
+          <option>Afternoon</option>
+          <option>Night</option>
+        </select>
+      </label>
+
+      <label class="text-sm font-semibold">
+        Shift start
+        <input
+          type="time"
+          name="shiftStartTime"
+          required
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+      </label>
+
+      <label class="text-sm font-semibold">
+        Shift end
+        <input
+          type="time"
+          name="shiftEndTime"
+          required
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+      </label>
+
+      <label class="text-sm font-semibold">
+        Hours assigned
+        <input
+          type="number"
+          name="assignedHours"
+          min="1"
+          max="168"
+          step="0.5"
+          required
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+      </label>
+
+      <label class="text-sm font-semibold">
+        Workload %
+        <input
+          type="number"
+          name="workload"
+          min="1"
+          max="100"
+          step="1"
+          required
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+      </label>
+
+      <label class="text-sm font-semibold sm:col-span-2">
+        Notes
+        <input
+          name="notes"
+          class="mt-1 block min-h-11 w-full rounded border border-[#d1cec6] bg-white px-3"
+        >
+      </label>
+    </div>
+
+    <p class="mt-3 text-xs text-slate-500">
+      The worker must have the selected skill and enough available workload.
+      HR/Admin approval creates the shift and notifies the linked worker.
+    </p>
+    <button
+      class="mt-4 min-h-11 rounded bg-[#26343d] px-5 text-sm font-bold text-white hover:bg-[#172630]"
+    >
+      Submit for approval
+    </button>
+  </form>
+</section>
+
+<section class="mb-6 border border-[#d1cec6] bg-[#f7f6f3] p-4">
+  <h2 class="mb-3 text-lg font-bold">Approved active assignments by project</h2>
+  <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {{#each summary}}
+      <div class="border border-[#d1cec6] bg-white p-3">
+        <div class="text-sm text-slate-600">{{@key}}</div>
+        <div class="text-2xl font-bold">{{this}}</div>
+      </div>
+    {{else}}
+      <p class="text-sm text-slate-500">No active assignments.</p>
+    {{/each}}
+  </div>
+</section>
+
+<section class="border border-[#d1cec6] bg-[#f7f6f3] p-4 sm:p-5">
+  <h2 class="mb-3 text-xl font-bold">Assignment register</h2>
+  <div class="overflow-x-auto">
+    <table class="w-full min-w-[1100px] text-left text-sm">
+      <thead>
+        <tr class="border-b-2 border-[#d1cec6] text-slate-600">
+          <th class="px-2 py-3">Worker</th>
+          <th class="px-2 py-3">Project / skill</th>
+          <th class="px-2 py-3">Dates / shift</th>
+          <th class="px-2 py-3">Load</th>
+          <th class="px-2 py-3">Approval</th>
+          <th class="px-2 py-3">Status</th>
+          <th class="px-2 py-3">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each assignments}}
+          <tr class="border-b border-[#d1cec6]">
+            <td class="px-2 py-3 font-semibold">
+              {{Worker.firstName}} {{Worker.lastName}}
+            </td>
+            <td class="px-2 py-3">
+              {{project.projectName}}
+              <div class="text-xs text-slate-500">{{requiredSkill}}</div>
+            </td>
+            <td class="px-2 py-3">
+              {{startDate}} · {{time shiftStartTime}}–{{time shiftEndTime}}
+            </td>
+            <td class="px-2 py-3">{{assignedHours}} h · {{workload}}%</td>
+            <td class="px-2 py-3">{{approvalStatus}}</td>
+            <td class="px-2 py-3">{{assignmentStatus}}</td>
+            <td class="px-2 py-3">
+              {{#if (eq approvalStatus 'Pending')}}
+                {{#if (hasRole ../userRoles 'System Administrator')}}
+                  <form
+                    method="post"
+                    action="/workforce/assignments/{{id}}/approval"
+                    class="flex gap-2"
+                  >
+                    <button
+                      name="status"
+                      value="Approved"
+                      class="rounded border border-emerald-700 bg-white px-2 py-1 font-semibold text-emerald-700"
+                    >
+                      Approve
+                    </button>
+                    <button
+                      name="status"
+                      value="Rejected"
+                      class="rounded border border-rose-700 bg-white px-2 py-1 font-semibold text-rose-700"
+                    >
+                      Reject
+                    </button>
+                  </form>
+                {{else}}
+                  Awaiting HR/Admin
+                {{/if}}
+              {{else}}
+                {{#if (hasRole ../userRoles 'System Administrator')}}
+                  {{#if (eq assignmentStatus 'Completed')}}
+                    <form
+                      method="post"
+                      action="/workforce/assignments/{{id}}/status"
+                    >
+                      <button
+                        name="status"
+                        value="Closed"
+                        class="rounded border border-[#d1cec6] bg-white px-2 py-1 font-semibold"
+                      >
+                        Close job
+                      </button>
+                    </form>
+                  {{else}}
+                    {{#if (eq assignmentStatus 'Closed')}}
+                      Closed
+                    {{else}}
+                      {{#if (eq assignmentStatus 'Cancelled')}}
+                        Cancelled
+                      {{else}}
+                        <div class="flex flex-col gap-2">
+                          <form
+                            method="post"
+                            action="/workforce/assignments/{{id}}/reassign"
+                            class="flex gap-1"
+                          >
+                            <label class="sr-only" for="replace-{{id}}">
+                              Replacement worker
+                            </label>
+                            <select
+                              id="replace-{{id}}"
+                              name="workerId"
+                              required
+                              class="min-h-9 max-w-36 rounded border border-[#d1cec6] bg-white px-1"
+                            >
+                              <option value="">Reassign to...</option>
+                              {{#each ../workers}}
+                                {{#unless (eq ../Worker.id id)}}
+                                  <option value="{{id}}">
+                                    {{firstName}} {{lastName}}
+                                  </option>
+                                {{/unless}}
+                              {{/each}}
+                            </select>
+                            <button
+                              class="rounded border border-[#d1cec6] bg-white px-2 text-xs font-semibold"
+                            >
+                              Reassign
+                            </button>
+                          </form>
+                          <form
+                            method="post"
+                            action="/workforce/assignments/{{id}}/status"
+                          >
+                            <button
+                              name="status"
+                              value="Cancelled"
+                              class="rounded border border-rose-700 bg-white px-2 py-1 text-xs font-semibold text-rose-700"
+                            >
+                              Cancel job
+                            </button>
+                          </form>
+                        </div>
+                      {{/if}}
+                    {{/if}}
+                  {{/if}}
+                {{else}}
+                  —
+                {{/if}}
+              {{/if}}
+            </td>
+          </tr>
+        {{else}}
+          <tr>
+            <td colspan="7" class="px-2 py-10 text-center text-slate-500">
+              No job assignments yet.
+            </td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{{> workforce-bottom}}

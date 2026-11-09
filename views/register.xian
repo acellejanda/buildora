@@ -1,0 +1,61 @@
+{{> head}}
+<body class="flex min-h-screen flex-col bg-[#e9e7e1] text-[#172630] antialiased">
+  <main class="mx-auto flex w-full max-w-7xl flex-1 items-center justify-center p-4 sm:p-8">
+    <div class="grid w-full max-w-5xl overflow-hidden border border-[#d1cec6] bg-[#f7f6f3] shadow-xl md:min-h-[660px] md:grid-cols-[1.05fr_.95fr]">
+      <section class="relative hidden flex-col justify-between overflow-hidden bg-[#26343d] p-10 text-white md:flex lg:p-14">
+        <div class="absolute -right-24 -top-24 h-72 w-72 rounded-full border-[36px] border-white/5"></div>
+        <div class="absolute -bottom-24 -left-20 h-72 w-72 rounded-full border-[36px] border-amber-400/10"></div>
+        <a href="/" class="relative inline-flex items-center gap-3 text-2xl font-black tracking-tight" aria-label="Buildora home"><span class="h-8 w-2 bg-amber-400"></span>BUILDORA</a>
+        <div class="relative max-w-md">
+          <p class="mb-4 text-xs font-bold uppercase tracking-[.22em] text-amber-300">Buildora account</p>
+          <h1 class="text-4xl font-black leading-tight lg:text-5xl">Make room for better work.</h1>
+          <p class="mt-5 max-w-sm text-base leading-7 text-slate-300">Create your Buildora account to get started. Your module access will follow the roles assigned to your account.</p>
+        </div>
+        <p class="relative text-xs text-slate-400">Buildora | Construction Management</p>
+      </section>
+
+      <section class="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-14">
+        <div class="w-full max-w-md">
+          <a href="/" class="mb-8 inline-flex items-center gap-2 text-lg font-black tracking-tight text-[#26343d] md:hidden"><span class="h-6 w-1.5 bg-amber-400"></span>BUILDORA</a>
+          <div class="mb-7">
+            <p class="text-sm font-bold uppercase tracking-wider text-[#b07800]">Get started</p>
+            <h2 class="mt-2 text-3xl font-black tracking-tight sm:text-4xl">Create account</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Enter your details to create a Buildora account.</p>
+          </div>
+
+          {{#if error}}<div class="mb-5 rounded-md border border-rose-700/30 bg-rose-50 px-4 py-3 text-sm text-rose-900" role="alert">{{error}}</div>{{/if}}
+
+          <form class="space-y-4" method="POST" action="/register">
+            <div>
+              <label for="name" class="mb-1.5 block text-sm font-semibold">Full name</label>
+              <input id="name" type="text" name="name" autocomplete="name" required maxlength="120" autofocus value="{{name}}" placeholder="Your full name" class="min-h-12 w-full rounded-md border border-[#c9c6bd] bg-white px-3.5 text-base outline-none transition placeholder:text-slate-400 focus:border-[#26343d] focus:ring-2 focus:ring-amber-300" />
+            </div>
+            <div>
+              <label for="email" class="mb-1.5 block text-sm font-semibold">Email address</label>
+              <input id="email" type="email" name="email" autocomplete="email" inputmode="email" required value="{{email}}" placeholder="you@example.com" class="min-h-12 w-full rounded-md border border-[#c9c6bd] bg-white px-3.5 text-base outline-none transition placeholder:text-slate-400 focus:border-[#26343d] focus:ring-2 focus:ring-amber-300" />
+            </div>
+            <div>
+              <label for="password" class="mb-1.5 block text-sm font-semibold">Password</label>
+              <div class="relative"><input id="password" type="password" name="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters" aria-describedby="password-hint" class="min-h-12 w-full rounded-md border border-[#c9c6bd] bg-white px-3.5 pr-20 text-base outline-none transition placeholder:text-slate-400 focus:border-[#26343d] focus:ring-2 focus:ring-amber-300" /><button type="button" data-password-toggle="password" aria-controls="password" aria-label="Show password" class="absolute inset-y-0 right-0 rounded-r-md px-3 text-sm font-semibold text-slate-600 hover:text-[#172630] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-amber-400">Show</button></div>
+              <p id="password-hint" class="mt-1.5 text-xs text-slate-500">Use at least 8 characters.</p>
+            </div>
+            <button type="submit" class="min-h-12 w-full rounded-md bg-[#26343d] px-4 font-bold text-white transition hover:bg-[#172630] focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2">Create account</button>
+          </form>
+          <p class="mt-6 text-center text-sm text-slate-600">Already have an account? <a href="/login" class="font-bold text-[#26343d] underline decoration-amber-500 decoration-2 underline-offset-4 hover:text-[#172630]">Sign in</a></p>
+          <p class="mt-8 border-t border-[#d1cec6] pt-4 text-center text-xs leading-5 text-slate-500">New accounts receive access only after an administrator assigns roles.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const input = document.getElementById(button.dataset.passwordToggle);
+        const showing = input.type === 'password';
+        input.type = showing ? 'text' : 'password';
+        button.textContent = showing ? 'Hide' : 'Show';
+        button.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+      });
+    });
+  </script>
+{{> footer}}

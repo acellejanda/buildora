@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#26343d">
+  <title>Buildora | Workforce</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#e9e7e1] font-sans text-slate-900 antialiased">
+<aside class="bg-[#26343d] px-4 py-5 text-white lg:fixed lg:inset-y-0 lg:left-0 lg:w-[17rem] lg:overflow-y-auto lg:px-5">
+  <a href="{{#if (hasRole userRoles 'Worker')}}/workforce/me{{else}}/workforce/workers{{/if}}" class="mb-8 flex items-center gap-2 text-[1.65rem] font-black tracking-tight"><span class="inline-block h-7 w-4 -skew-x-12 bg-amber-400"></span> BUILDORA</a>
+  <p class="mb-2 px-2 text-xs font-semibold uppercase tracking-[.16em] text-slate-400">Workspace</p>
+  <p class="px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-wide text-slate-400">Workforce</p>
+  <nav aria-label="Workforce navigation" class="flex gap-1 overflow-x-auto lg:flex-col">
+    {{#if (hasRole userRoles 'Worker')}}<a href="/workforce/me" aria-current="{{#if (isActive '/workforce/me' currentPath)}}page{{/if}}" class="{{navClass '/workforce/me' currentPath}}">My workforce</a>{{else}}
+    <a href="/workforce/workers" aria-current="{{#if (isActive '/workforce/workers' currentPath)}}page{{/if}}" class="{{navClass '/workforce/workers' currentPath}}">Workers</a>
+    {{#if (hasRole userRoles 'System Administrator')}}<a href="/workforce/schedules" aria-current="{{#if (isActive '/workforce/schedules' currentPath)}}page{{/if}}" class="{{navClass '/workforce/schedules' currentPath}}">Schedules</a><a href="/workforce/attendance" aria-current="{{#if (isActive '/workforce/attendance' currentPath)}}page{{/if}}" class="{{navClass '/workforce/attendance' currentPath}}">Attendance</a>{{/if}}
+    {{#if (hasRole userRoles 'Site Supervisor')}}<a href="/workforce/schedules" aria-current="{{#if (isActive '/workforce/schedules' currentPath)}}page{{/if}}" class="{{navClass '/workforce/schedules' currentPath}}">Schedules</a><a href="/workforce/attendance" aria-current="{{#if (isActive '/workforce/attendance' currentPath)}}page{{/if}}" class="{{navClass '/workforce/attendance' currentPath}}">Attendance</a>{{/if}}
+    <a href="/workforce/assignments" aria-current="{{#if (isActive '/workforce/assignments' currentPath)}}page{{/if}}" class="{{navClass '/workforce/assignments' currentPath}}">Assignments</a>
+    {{#if (hasRole userRoles 'Project Manager')}}<a href="/workforce/allocations" aria-current="{{#if (isActive '/workforce/allocations' currentPath)}}page{{/if}}" class="{{navClass '/workforce/allocations' currentPath}}">Allocations</a><a href="/workforce/reports" aria-current="{{#if (isActive '/workforce/reports' currentPath)}}page{{/if}}" class="{{navClass '/workforce/reports' currentPath}}">Reports</a>{{/if}}
+    {{#if (hasRole userRoles 'Site Supervisor')}}<a href="/workforce/allocations" aria-current="{{#if (isActive '/workforce/allocations' currentPath)}}page{{/if}}" class="{{navClass '/workforce/allocations' currentPath}}">Allocations</a><a href="/workforce/reports" aria-current="{{#if (isActive '/workforce/reports' currentPath)}}page{{/if}}" class="{{navClass '/workforce/reports' currentPath}}">Reports</a>{{/if}}
+    {{#if (hasRole userRoles 'System Administrator')}}<a href="/workforce/allocations" aria-current="{{#if (isActive '/workforce/allocations' currentPath)}}page{{/if}}" class="{{navClass '/workforce/allocations' currentPath}}">Allocations</a><a href="/workforce/reports" aria-current="{{#if (isActive '/workforce/reports' currentPath)}}page{{/if}}" class="{{navClass '/workforce/reports' currentPath}}">Reports</a><a href="/workforce/leave" aria-current="{{#if (isActive '/workforce/leave' currentPath)}}page{{/if}}" class="{{navClass '/workforce/leave' currentPath}}">Leave requests</a>{{/if}}
+    {{/if}}
+  </nav>  <form method="post" action="/api/logout" class="mt-7 border-t border-white/10 pt-5 lg:mt-10"><button class="w-full rounded-md px-3 py-2 text-left text-sm text-slate-300 hover:bg-white/10 hover:text-white" type="submit">Log out</button></form>
+</aside>
+<div class="min-h-screen lg:ml-[17rem]">
+<main class="mx-auto max-w-[90rem] px-5 py-8 sm:px-8 lg:px-10 lg:py-9">
+
+
+
