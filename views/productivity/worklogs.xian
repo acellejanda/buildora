@@ -1,0 +1,818 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#e8e6e1;
+  --panel:#f6f5f2;
+  --ink:#1c252c;
+  --mute:#5d6870;
+  --line:#cfccc4;
+  --steel:#26333d;
+  --hi:#f2b705;
+  --ok:#2f7d4f;
+  --bad:#b3341f;
+  --warn:#b7791f;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 15px/1.45 Archivo,sans-serif;
+}
+
+.app {
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  min-height:100vh;
+}
+
+.sidebar {
+  background:var(--steel);
+  color:#e9e7e1;
+  padding:20px 12px;
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+
+.logo {
+  font-size:26px;
+  font-weight:800;
+  padding:0 10px 22px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.logo i {
+  width:14px;
+  height:26px;
+  background:repeating-linear-gradient(
+    135deg,var(--hi) 0 5px,#1c252c 5px 10px
+  );
+}
+
+.nav-link {
+  display:block;
+  padding:11px 12px;
+  color:inherit;
+  text-decoration:none;
+  border-left:4px solid transparent;
+  border-radius:4px;
+  margin-bottom:5px;
+  opacity:.8;
+}
+
+.nav-link:hover {
+  opacity:1;
+  background:#ffffff12;
+}
+
+.nav-link.active {
+  opacity:1;
+  background:#ffffff14;
+  border-left-color:var(--hi);
+  font-weight:700;
+}
+
+.sidebar small {
+  display:block;
+  color:#9aa5ad;
+  font-size:12px;
+  margin:25px 10px;
+}
+
+main {
+  padding:28px 32px 48px;
+  max-width:1200px;
+  width:100%;
+  min-width:0;
+}
+
+h1 {
+  font-size:34px;
+  font-weight:800;
+  line-height:1.1;
+  margin:0 0 4px;
+}
+
+.sub {
+  color:var(--mute);
+  margin:0 0 22px;
+}
+
+.header, .card-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.header { margin-bottom:22px; }
+
+.kpis {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.kpi {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:4px solid var(--steel);
+  padding:15px;
+  border-radius:3px;
+}
+
+.kpi.yellow { border-top-color:var(--hi); }
+.kpi.green { border-top-color:var(--ok); }
+
+.kpi b {
+  display:block;
+  font-size:28px;
+  font-weight:700;
+}
+
+.kpi span {
+  color:var(--mute);
+  font-size:13px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:18px;
+  margin-bottom:18px;
+  border-radius:3px;
+}
+
+.card-header { margin-bottom:16px; }
+
+.card h2 {
+  margin:0;
+  font-size:17px;
+  font-weight:700;
+}
+
+.btn {
+  font:600 13px Archivo,sans-serif;
+  padding:9px 14px;
+  color:white;
+  background:var(--steel);
+  border:1px solid var(--steel);
+  border-radius:3px;
+  cursor:pointer;
+}
+
+.btn.yellow {
+  background:var(--hi);
+  border-color:var(--hi);
+  color:#1c252c;
+}
+
+.btn.alt {
+  background:transparent;
+  color:var(--ink);
+  border-color:var(--line);
+}
+
+.btn.danger {
+  background:transparent;
+  color:var(--bad);
+  border-color:var(--bad);
+}
+
+.btn:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+input, select, textarea {
+  font:inherit;
+  background:var(--bg);
+  color:var(--ink);
+  padding:9px 10px;
+  border:1px solid var(--line);
+  border-radius:3px;
+  max-width:100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline:2px solid var(--hi);
+}
+
+.filters {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.scroll { overflow-x:auto; }
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+
+th {
+  padding:10px;
+  text-align:left;
+  font-weight:600;
+  color:var(--mute);
+  border-bottom:2px solid var(--line);
+  white-space:nowrap;
+}
+
+td {
+  padding:11px 10px;
+  border-bottom:1px solid var(--line);
+}
+
+.tag {
+  display:inline-block;
+  border:1px solid currentColor;
+  border-radius:12px;
+  padding:2px 8px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.tag.pending { color:var(--warn); }
+.tag.progress { color:#3274a4; }
+.tag.completed { color:var(--ok); }
+
+.action-buttons {
+  display:flex;
+  gap:7px;
+}
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#0008;
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.modal.show { display:flex; }
+
+.modal-box {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-top:5px solid var(--hi);
+  border-radius:4px;
+  padding:24px;
+  width:100%;
+  max-width:500px;
+  max-height:90vh;
+  overflow:auto;
+}
+
+.modal-box h2 { margin-top:0; }
+
+.field { margin-bottom:14px; }
+
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width:100%;
+}
+
+.actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:20px;
+}
+
+.notice {
+  color:var(--bad);
+  margin-bottom:12px;
+}
+
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--steel);
+  color:white;
+  border-left:4px solid var(--hi);
+  padding:12px 18px;
+  border-radius:4px;
+  display:none;
+  z-index:200;
+}
+
+.toast.show { display:block; }
+
+@media(max-width:850px) {
+  .app { grid-template-columns:1fr; }
+
+  .sidebar {
+    position:static;
+    height:auto;
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding:12px;
+  }
+
+  .logo, .sidebar small { display:none; }
+
+  .nav-link {
+    white-space:nowrap;
+    margin:0;
+    border-left:none;
+    border-bottom:3px solid transparent;
+  }
+
+  .nav-link.active { border-bottom-color:var(--hi); }
+
+  main { padding:20px 14px; }
+  .kpis { grid-template-columns:1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo"><i></i>BUILDORA</div>
+
+  <a href="/productivity" class="nav-link">Dashboard</a>
+  <a href="/productivity/tasks" class="nav-link">Task Management</a>
+  <a href="/productivity#workers" class="nav-link">Worker Management</a>
+  <a href="/productivity/worklogs" class="nav-link active">Work Logs</a>
+  <a href="/productivity/reports" class="nav-link">Productivity Reports</a>
+
+  <small>Labor & Productivity Management</small>
+</aside>
+
+<main>
+
+  <div class="header">
+    <div>
+      <h1>Work Logs Management</h1>
+      <p class="sub">Track daily work activities and hours logged.</p>
+    </div>
+
+    <button class="btn yellow" onclick="openCreate()">
+      + Add Work Log
+    </button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi yellow">
+      <b id="totalLogs">0</b>
+      <span>Total Work Logs</span>
+    </div>
+
+    <div class="kpi">
+      <b id="totalHours">0</b>
+      <span>Total Hours Worked</span>
+    </div>
+
+    <div class="kpi green">
+      <b id="completedLogs">0</b>
+      <span>Completed Work Logs</span>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Daily Work Records</h2>
+      <input id="search" placeholder="Search worker or task...">
+    </div>
+
+    <div class="filters">
+      <label>
+        Start Date
+        <input type="date" id="startDate">
+      </label>
+
+      <label>
+        End Date
+        <input type="date" id="endDate">
+      </label>
+
+      <button class="btn" onclick="loadWorkLogs()">
+        Apply Filter
+      </button>
+
+      <button class="btn alt" onclick="clearFilters()">
+        Clear
+      </button>
+    </div>
+
+    <p id="pageError" class="notice"></p>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Worker</th>
+            <th>Task</th>
+            <th>Hours</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="worklogRows">
+          <tr><td colspan="6">Loading work logs...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal" id="logModal">
+  <form class="modal-box" id="logForm">
+    <h2 id="modalTitle">Add Work Log</h2>
+
+    <div class="field">
+      <label>Worker</label>
+      <select id="workerId" required></select>
+    </div>
+
+    <div class="field">
+      <label>Related Task</label>
+      <select id="taskId" required></select>
+    </div>
+
+    <div class="field">
+      <label>Work Date</label>
+      <input type="date" id="workDate" required>
+    </div>
+
+    <div class="field">
+      <label>Hours Worked</label>
+      <input type="number" id="hoursWorked"
+        min="0.01" max="24" step="0.01" required>
+    </div>
+
+    <div class="field">
+      <label>Status</label>
+      <select id="status">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea id="description" rows="3"></textarea>
+    </div>
+
+    <p class="notice" id="formError"></p>
+
+    <div class="actions">
+      <button type="button" class="btn alt"
+        onclick="closeModal()">Cancel</button>
+      <button type="submit" class="btn yellow" id="saveButton">
+        Save Work Log
+      </button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const API = "/productivity/api";
+
+let logs = [];
+let workers = [];
+let tasks = [];
+let editingId = null;
+
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+
+  setTimeout(() => {
+    $("toast").classList.remove("show");
+  }, 2500);
+}
+
+async function request(url, options = {}) {
+  const response = await fetch(url, options);
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Request failed");
+  }
+
+  return result.data;
+}
+
+function cell(row, value) {
+  const td = document.createElement("td");
+  td.textContent = String(value ?? "-");
+  row.appendChild(td);
+  return td;
+}
+
+function emptyRow(message) {
+  const tbody = $("worklogRows");
+  tbody.replaceChildren();
+
+  const row = document.createElement("tr");
+  const td = cell(row, message);
+
+  td.colSpan = 6;
+  td.style.padding = "25px";
+  td.style.textAlign = "center";
+
+  tbody.appendChild(row);
+}
+
+function tagClass(status) {
+  if (status === "Completed") return "completed";
+  if (status === "In Progress") return "progress";
+  return "pending";
+}
+
+function renderLogs() {
+  const search = $("search").value.toLowerCase();
+
+  const filtered = logs.filter(log =>
+    String(log.workerName || "").toLowerCase().includes(search) ||
+    String(log.taskTitle || "").toLowerCase().includes(search)
+  );
+
+  $("totalLogs").textContent = logs.length;
+
+  const hours = logs.reduce(
+    (sum, log) => sum + Number(log.hoursWorked || 0),
+    0
+  );
+
+  $("totalHours").textContent = hours.toFixed(2);
+
+  $("completedLogs").textContent = logs.filter(
+    log => log.status === "Completed"
+  ).length;
+
+  const tbody = $("worklogRows");
+  tbody.replaceChildren();
+
+  if (!filtered.length) {
+    emptyRow("No work logs found.");
+    return;
+  }
+
+  filtered.forEach(log => {
+    const row = document.createElement("tr");
+
+    cell(row, log.workDate);
+    cell(row, log.workerName);
+    cell(row, log.taskTitle);
+    cell(row, Number(log.hoursWorked).toFixed(2));
+
+    const statusCell = document.createElement("td");
+    const tag = document.createElement("span");
+
+    tag.className = "tag " + tagClass(log.status);
+    tag.textContent = log.status;
+
+    statusCell.appendChild(tag);
+    row.appendChild(statusCell);
+
+    const actions = document.createElement("td");
+    actions.className = "action-buttons";
+
+    const edit = document.createElement("button");
+    edit.className = "btn alt";
+    edit.textContent = "Edit";
+    edit.onclick = () => openEdit(log.id);
+
+    const remove = document.createElement("button");
+    remove.className = "btn danger";
+    remove.textContent = "Delete";
+    remove.onclick = () => deleteLog(log.id);
+
+    actions.append(edit, remove);
+    row.appendChild(actions);
+
+    tbody.appendChild(row);
+  });
+}
+
+function populateSelect(id, items, label, field) {
+  const select = $(id);
+  select.replaceChildren(new Option(label, ""));
+
+  items.forEach(item => {
+    select.add(new Option(item[field], item.id));
+  });
+}
+
+async function loadOptions() {
+  const data = await request(API + "/tasks");
+
+  tasks = data.tasks || [];
+  workers = data.workers || [];
+
+  populateSelect("taskId", tasks, "Select task", "title");
+  populateSelect("workerId", workers, "Select worker", "name");
+}
+
+function queryString() {
+  const params = new URLSearchParams();
+
+  if ($("startDate").value) {
+    params.set("startDate", $("startDate").value);
+  }
+
+  if ($("endDate").value) {
+    params.set("endDate", $("endDate").value);
+  }
+
+  return params.toString();
+}
+
+async function loadWorkLogs() {
+  $("pageError").textContent = "";
+
+  if ($("startDate").value && $("endDate").value &&
+      $("startDate").value > $("endDate").value) {
+    $("pageError").textContent =
+      "Start date cannot exceed end date.";
+    return;
+  }
+
+  try {
+    const query = queryString();
+
+    logs = await request(
+      API + "/worklogs" + (query ? "?" + query : "")
+    );
+
+    renderLogs();
+
+  } catch (error) {
+    $("pageError").textContent = error.message;
+    emptyRow("Unable to load work logs.");
+  }
+}
+
+function clearFilters() {
+  $("startDate").value = "";
+  $("endDate").value = "";
+  loadWorkLogs();
+}
+
+function openModal() {
+  $("logModal").classList.add("show");
+}
+
+function closeModal() {
+  $("logModal").classList.remove("show");
+}
+
+function localToday() {
+  const date = new Date();
+
+  return new Date(
+    date.getTime() - date.getTimezoneOffset() * 60000
+  ).toISOString().slice(0, 10);
+}
+
+function openCreate() {
+  editingId = null;
+  $("logForm").reset();
+  $("modalTitle").textContent = "Add Work Log";
+  $("formError").textContent = "";
+  $("workDate").value = localToday();
+  openModal();
+}
+
+function openEdit(id) {
+  const log = logs.find(item =>
+    Number(item.id) === Number(id)
+  );
+
+  if (!log) return;
+
+  editingId = id;
+  $("modalTitle").textContent = "Edit Work Log";
+  $("formError").textContent = "";
+
+  $("workerId").value = log.workerId;
+  $("taskId").value = log.taskId;
+  $("workDate").value = log.workDate;
+  $("hoursWorked").value = log.hoursWorked;
+  $("status").value = log.status;
+  $("description").value = log.description || "";
+
+  openModal();
+}
+
+$("logForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = $("saveButton");
+  button.disabled = true;
+  $("formError").textContent = "";
+
+  const payload = {
+    workerId: $("workerId").value,
+    taskId: $("taskId").value,
+    workDate: $("workDate").value,
+    hoursWorked: $("hoursWorked").value,
+    status: $("status").value,
+    description: $("description").value
+  };
+
+  try {
+    const url = editingId
+      ? API + "/worklogs/" + editingId
+      : API + "/worklogs";
+
+    await request(url, {
+      method: editingId ? "PUT" : "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    closeModal();
+    await loadWorkLogs();
+    toast("Work log saved successfully.");
+
+  } catch (error) {
+    $("formError").textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function deleteLog(id) {
+  if (!confirm("Delete this work log?")) return;
+
+  try {
+    await request(API + "/worklogs/" + id, {
+      method: "DELETE"
+    });
+
+    await loadWorkLogs();
+    toast("Work log deleted successfully.");
+
+  } catch (error) {
+    toast(error.message);
+  }
+}
+
+$("search").addEventListener("input", renderLogs);
+
+async function initialize() {
+  try {
+    await loadOptions();
+    await loadWorkLogs();
+  } catch (error) {
+    $("pageError").textContent = error.message;
+  }
+}
+
+initialize();
+</script>
+
+</body>
+</html>

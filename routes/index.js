@@ -221,6 +221,13 @@ router.use(
 // ======================================
 // EXPORT MAIN ROUTER
 // ======================================
+// PRODUCTIVITY MANAGEMENT MODULE
+// ======================================
+
+router.use(
+  "/productivity",
+  productivityRoutes
+);
 
 router.use("/payroll-finance", payrollFinanceRoutes);
 

@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #e8e6e1;
+  --panel: #f6f5f2;
+  --ink: #1c252c;
+  --mute: #5d6870;
+  --line: #cfccc4;
+  --steel: #26333d;
+  --hi: #f2b705;
+  --ok: #2f7d4f;
+  --bad: #b3341f;
+  --warn: #b7791f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.45 Archivo, sans-serif;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--steel);
+  color: #e9e7e1;
+  padding: 20px 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  padding: 0 10px 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo i {
+  width: 14px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    135deg, var(--hi) 0 5px,
+    #1c252c 5px 10px
+  );
+}
+
+.nav-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  padding: 11px 12px;
+  border-left: 4px solid transparent;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  opacity: .8;
+}
+
+.nav-link:hover {
+  background: #ffffff12;
+  opacity: 1;
+}
+
+.nav-link.active {
+  background: #ffffff14;
+  border-left-color: var(--hi);
+  opacity: 1;
+  font-weight: 700;
+}
+
+.sidebar small {
+  display: block;
+  color: #9aa5ad;
+  margin: 25px 10px;
+  font-size: 12px;
+}
+
+main {
+  padding: 28px 32px 48px;
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+}
+
+h1 {
+  font-size: 34px;
+  font-weight: 800;
+  margin: 0 0 4px;
+  line-height: 1.1;
+}
+
+.sub {
+  color: var(--mute);
+  margin: 0 0 22px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.kpi {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--steel);
+  border-radius: 3px;
+  padding: 15px;
+}
+
+.kpi.yellow { border-top-color: var(--hi); }
+.kpi.green { border-top-color: var(--ok); }
+.kpi.red { border-top-color: var(--bad); }
+
+.kpi b {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.kpi span {
+  color: var(--mute);
+  font-size: 13px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  font: 600 13px Archivo, sans-serif;
+  padding: 9px 14px;
+  background: var(--steel);
+  border: 1px solid var(--steel);
+  border-radius: 3px;
+  color: white;
+  cursor: pointer;
+}
+
+.btn.yellow {
+  background: var(--hi);
+  border-color: var(--hi);
+  color: #1c252c;
+}
+
+.btn.alt {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn.danger {
+  color: var(--bad);
+  background: transparent;
+  border-color: var(--bad);
+}
+
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+input, select, textarea {
+  font: inherit;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  border-radius: 3px;
+  max-width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--hi);
+}
+
+.scroll { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  text-align: left;
+  color: var(--mute);
+  font-weight: 600;
+  padding: 10px;
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+
+td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tag.pending { color: var(--warn); }
+.tag.progress { color: #3274a4; }
+.tag.completed { color: var(--ok); }
+
+.bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--hi);
+  transition: width .2s;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #0008;
+  padding: 18px;
+}
+
+.modal.show { display: flex; }
+
+.modal-box {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--panel);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--hi);
+  border-radius: 4px;
+}
+
+.modal-box h2 { margin-top: 0; }
+
+.field { margin-bottom: 14px; }
+
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select,
+.field textarea { width: 100%; }
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.notice {
+  margin-bottom: 15px;
+  color: var(--bad);
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--steel);
+  color: white;
+  border-left: 4px solid var(--hi);
+  padding: 12px 18px;
+  border-radius: 4px;
+  display: none;
+  z-index: 200;
+}
+
+.toast.show { display: block; }
+
+@media(max-width: 850px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar {
+    position: static;
+    height: auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 12px;
+  }
+  .logo, .sidebar small { display: none; }
+  .nav-link {
+    white-space: nowrap;
+    margin: 0;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+  .nav-link.active { border-bottom-color: var(--hi); }
+  main { padding: 20px 14px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo"><i></i>BUILDORA</div>
+
+  <a href="/productivity" class="nav-link active">Dashboard</a>
+  <a href="/productivity/tasks" class="nav-link">Task Management</a>
+  <a href="/productivity#workers" class="nav-link">Worker Management</a>
+  <a href="/productivity/worklogs" class="nav-link">Work Logs</a>
+  <a href="/productivity/reports" class="nav-link">Productivity Reports</a>
+
+  <small>Labor & Productivity Management</small>
+</aside>
+
+<main>
+
+  <div class="header">
+    <div>
+      <h1 id="pageHeading">Labor Productivity</h1>
+      <p class="sub">Monitor tasks, assignments, and workforce progress.</p>
+    </div>
+
+    <button class="btn yellow" onclick="openTaskModal()">
+      + New Task
+    </button>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi yellow">
+      <b id="totalTasks">0</b>
+      <span>Total Tasks</span>
+    </div>
+
+    <div class="kpi">
+      <b id="pendingTasks">0</b>
+      <span>Pending Tasks</span>
+    </div>
+
+    <div class="kpi green">
+      <b id="completedTasks">0</b>
+      <span>Completed Tasks</span>
+    </div>
+
+    <div class="kpi">
+      <b id="totalWorkers">0</b>
+      <span>Total Workers</span>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Overall Task Completion</h2>
+      <span id="completionLabel">0%</span>
+    </div>
+
+    <div class="bar">
+      <i id="completionBar" style="width:0%"></i>
+    </div>
+
+    <p class="sub" style="margin:12px 0 0">
+      Percentage of tasks marked completed.
+    </p>
+  </section>
+
+  <section class="card" id="tasksCard">
+    <div class="card-header">
+      <h2>Task Management</h2>
+      <input id="taskSearch" placeholder="Search tasks...">
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Assigned Worker</th>
+            <th>Due Date</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="taskRows">
+          <tr><td colspan="4">Loading tasks...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="workersCard">
+    <div class="card-header">
+      <h2>Worker Management</h2>
+      <button class="btn yellow" onclick="openWorkerModal()">
+        + Add Worker
+      </button>
+    </div>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Worker</th>
+            <th>Position</th>
+            <th>Department</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="workerRows">
+          <tr><td colspan="4">Loading workers...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- ADD TASK MODAL -->
+<div class="modal" id="taskModal">
+  <form class="modal-box" id="taskForm">
+    <h2>Create New Task</h2>
+
+    <div class="field">
+      <label>Task Title</label>
+      <input id="taskTitle" required>
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <textarea id="taskDescription" rows="3"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Assigned Worker</label>
+      <select id="taskWorker">
+        <option value="">Unassigned</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Due Date</label>
+      <input type="date" id="taskDueDate">
+    </div>
+
+    <div class="field">
+      <label>Status</label>
+      <select id="taskStatus">
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+    </div>
+
+    <p class="notice" id="taskError"></p>
+
+    <div class="actions">
+      <button type="button" class="btn alt"
+        onclick="closeModal('taskModal')">Cancel</button>
+      <button type="submit" class="btn yellow">Save Task</button>
+    </div>
+  </form>
+</div>
+
+<!-- ADD WORKER MODAL -->
+<div class="modal" id="workerModal">
+  <form class="modal-box" id="workerForm">
+    <h2>Add New Worker</h2>
+
+    <div class="field">
+      <label>Worker Name</label>
+      <input id="workerName" required>
+    </div>
+
+    <div class="field">
+      <label>Position</label>
+      <input id="workerPosition">
+    </div>
+
+    <div class="field">
+      <label>Department</label>
+      <input id="workerDepartment">
+    </div>
+
+    <div class="field">
+      <label>Contact</label>
+      <input id="workerContact">
+    </div>
+
+    <div class="field">
+      <label>Status</label>
+      <select id="workerStatus">
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </div>
+
+    <p class="notice" id="workerError"></p>
+
+    <div class="actions">
+      <button type="button" class="btn alt"
+        onclick="closeModal('workerModal')">Cancel</button>
+      <button type="submit" class="btn yellow">Save Worker</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let tasks = [];
+let workers = [];
+
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+
+  setTimeout(() => {
+    $("toast").classList.remove("show");
+  }, 2500);
+}
+
+function openTaskModal() {
+  $("taskError").textContent = "";
+  $("taskModal").classList.add("show");
+}
+
+function openWorkerModal() {
+  $("workerError").textContent = "";
+  $("workerModal").classList.add("show");
+}
+
+function closeModal(id) {
+  $(id).classList.remove("show");
+}
+
+async function api(url, options = {}) {
+  const response = await fetch(url, options);
+  const result = await response.json();
+
+  if (!response.ok || !result.success) {
+    throw new Error(result.message || "Request failed");
+  }
+
+  return result.data;
+}
+
+function cell(row, value) {
+  const td = document.createElement("td");
+  td.textContent = String(value ?? "-");
+  row.appendChild(td);
+  return td;
+}
+
+function emptyRow(tbody, cols, message) {
+  tbody.replaceChildren();
+  const tr = document.createElement("tr");
+  const td = cell(tr, message);
+  td.colSpan = cols;
+  td.style.textAlign = "center";
+  td.style.padding = "25px";
+  tbody.appendChild(tr);
+}
+
+function renderTasks() {
+  const search = $("taskSearch").value.toLowerCase();
+  const tbody = $("taskRows");
+
+  const filtered = tasks.filter(task =>
+    String(task.title).toLowerCase().includes(search)
+  );
+
+  tbody.replaceChildren();
+
+  if (!filtered.length) {
+    emptyRow(tbody, 4, "No tasks found.");
+    return;
+  }
+
+  filtered.forEach(task => {
+    const tr = document.createElement("tr");
+
+    const worker = workers.find(w =>
+      Number(w.id) === Number(task.assignedWorkerId)
+    );
+
+    cell(tr, task.title);
+    cell(tr, worker ? worker.name : "Unassigned");
+    cell(tr, task.dueDate);
+
+    const td = document.createElement("td");
+    const tag = document.createElement("span");
+
+    tag.className = "tag " + (
+      task.status === "Completed" ? "completed" :
+      task.status === "In Progress" ? "progress" : "pending"
+    );
+
+    tag.textContent = task.status || "Pending";
+    td.appendChild(tag);
+    tr.appendChild(td);
+
+    tbody.appendChild(tr);
+  });
+}
+
+function renderWorkers() {
+  const tbody = $("workerRows");
+  tbody.replaceChildren();
+
+  if (!workers.length) {
+    emptyRow(tbody, 4, "No workers found.");
+    return;
+  }
+
+  workers.forEach(worker => {
+    const tr = document.createElement("tr");
+
+    cell(tr, worker.name);
+    cell(tr, worker.position);
+    cell(tr, worker.department);
+
+    const td = document.createElement("td");
+    const tag = document.createElement("span");
+
+    tag.className = "tag " +
+      (worker.status === "Active" ? "completed" : "pending");
+
+    tag.textContent = worker.status || "-";
+    td.appendChild(tag);
+    tr.appendChild(td);
+
+    tbody.appendChild(tr);
+  });
+}
+
+async function loadDashboard() {
+  try {
+    const data = await api("/productivity/api/tasks");
+
+    tasks = data.tasks || [];
+    workers = data.workers || [];
+
+    const completed = tasks.filter(t =>
+      t.status === "Completed"
+    ).length;
+
+    const pending = tasks.filter(t =>
+      t.status === "Pending"
+    ).length;
+
+    const percentage = tasks.length
+      ? Math.round(completed / tasks.length * 100)
+      : 0;
+
+    $("totalTasks").textContent = tasks.length;
+    $("pendingTasks").textContent = pending;
+    $("completedTasks").textContent = completed;
+    $("totalWorkers").textContent = workers.length;
+
+    $("completionLabel").textContent = percentage + "%";
+    $("completionBar").style.width = percentage + "%";
+
+    const select = $("taskWorker");
+    select.replaceChildren(new Option("Unassigned", ""));
+
+    workers.forEach(w => {
+      select.add(new Option(w.name, w.id));
+    });
+
+    renderTasks();
+    renderWorkers();
+
+  } catch (error) {
+    toast(error.message);
+    emptyRow($("taskRows"), 4, "Unable to load tasks.");
+    emptyRow($("workerRows"), 4, "Unable to load workers.");
+  }
+}
+
+$("taskSearch").addEventListener("input", renderTasks);
+
+$("taskForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = event.submitter;
+  button.disabled = true;
+  $("taskError").textContent = "";
+
+  try {
+    await api("/productivity/api/tasks", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        title: $("taskTitle").value,
+        description: $("taskDescription").value,
+        assignedWorkerId: $("taskWorker").value || null,
+        dueDate: $("taskDueDate").value || null,
+        status: $("taskStatus").value
+      })
+    });
+
+    $("taskForm").reset();
+    closeModal("taskModal");
+    await loadDashboard();
+    toast("Task created successfully.");
+
+  } catch (error) {
+    $("taskError").textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$("workerForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const button = event.submitter;
+  button.disabled = true;
+  $("workerError").textContent = "";
+
+  try {
+    await api("/productivity/api/workers", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: $("workerName").value,
+        position: $("workerPosition").value,
+        department: $("workerDepartment").value,
+        contact: $("workerContact").value,
+        status: $("workerStatus").value
+      })
+    });
+
+    $("workerForm").reset();
+    closeModal("workerModal");
+    await loadDashboard();
+    toast("Worker added successfully.");
+
+  } catch (error) {
+    $("workerError").textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+if (location.hash === "#workers") {
+  $("pageHeading").textContent = "Worker Management";
+
+  setTimeout(() => {
+    $("workersCard").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 250);
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>
