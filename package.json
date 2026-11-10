@@ -5,20 +5,25 @@
   "type": "module",
   "scripts": {
     "xian-start": "node index.js",
-    "xian": "node index.js",
+    "xian": "nodemon index.js",
     "migrate": "node migrate.js",
+    "migrate:workforce": "node migrateWorkforce.js",
     "create:model": "node create.js model",
-    "create:controller": "node create.js controller",
-    "safety:user": "node scripts/create-safety-user.js"
+    "create:controller": "node create.js controller"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
+    "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.9",
     "express": "^4.19.2",
-    "express-session": "^1.17.3",
+    "express-session": "^1.19.0",
     "hbs": "^4.2.0",
     "inquirer": "^9.2.15",
     "mysql2": "^3.9.2",
     "sequelize": "^6.37.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
+
