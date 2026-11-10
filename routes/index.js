@@ -70,9 +70,11 @@ import projectResourceUI
 
 import payrollFinanceRoutes from "./payroll-finance/index.js";
 import safetyRouter from "./safety/index.js";
+import workforceRoutes from "./workforce/index.js";
 
 const router = express.Router();
 router.use(safetyRouter);
+router.use("/workforce", workforceRoutes);
 
 // ======================================
 // HOME

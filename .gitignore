@@ -149,3 +149,9 @@ vite.config.ts.timestamp-*
 .turbo
 
 certs/
+
+# Workforce: keep folders empty
+**/workforce/*
+!**/workforce/.gitkeep
+migrateWorkforce.js
+middleware/workforceAccess.js

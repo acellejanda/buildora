@@ -23,149 +23,197 @@
     SOFTWARE.
     */
 
-import bcrypt from "bcrypt";
-import { User, Role } from "../models/associations.js";
 
-// REGISTER
+import bcrypt from 'bcryptjs';
+import { QueryTypes } from 'sequelize';
+import { sequelize } from '../models/db.js';
+
+const select = (sql, replacements = []) =>
+  sequelize.query(sql, {
+    replacements,
+    type: QueryTypes.SELECT
+  });
+
+const isForm = (req) =>
+  req.is('application/x-www-form-urlencoded');
+
+const fail = (req, res, page, message, status = 400) => {
+  if (isForm(req)) {
+    return res.redirect(
+      `/${page}?error=${encodeURIComponent(message)}`
+    );
+  }
+
+  return res.status(status).json({ message });
+};
+
 export const register = async (req, res) => {
   try {
-    const { name, email, password } = req.body || {};
+    const { name, email, password } = req.body;
 
-    if (
-      typeof name !== "string" ||
-      typeof email !== "string" ||
-      typeof password !== "string" ||
-      !name.trim() ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
-      password.length < 8
-    ) {
-      return res.status(400).json({
-        message: "Valid name, email, and password (minimum 8 characters) required"
-      });
+    if (!name || !email || !password) {
+      return fail(req, res, 'register', 'Fill in all fields.');
     }
 
-    const cleanEmail = email.trim().toLowerCase();
-
-    const existing = await User.findOne({
-      where: { email: cleanEmail }
-    });
-
-    if (existing) {
-      return res.status(409).json({
-        message: "Email already registered"
-      });
+    if (password.length < 6) {
+      return fail(
+        req,
+        res,
+        'register',
+        'Password must be at least 6 characters.'
+      );
     }
 
-    const hashedPassword = await bcrypt.hash(password, 12);
+    const existing = await select(
+      'SELECT id FROM users WHERE email = ?',
+      [email]
+    );
 
-    const user = await User.create({
-      name: name.trim(),
-      email: cleanEmail,
-      password: hashedPassword
-    });
+    if (existing.length) {
+      return fail(
+        req,
+        res,
+        'register',
+        'Email is already registered.'
+      );
+    }
+
+    const hash = await bcrypt.hash(password, 10);
+
+    await sequelize.query(
+      `INSERT INTO users (name, email, password)
+       VALUES (?, ?, ?)`,
+      {
+        replacements: [name, email, hash]
+      }
+    );
+
+    if (isForm(req)) {
+      return res.redirect('/login');
+    }
 
     return res.status(201).json({
-      message: "Registration successful",
-      user: {
-        id: user.id,
-        name: user.name,
-        email: user.email
-      }
+      message: 'Registered successfully'
     });
+
   } catch (error) {
-    console.error("Register error:", error);
-    return res.status(500).json({
-      message: "Registration failed"
-    });
+    console.error('Register error:', error);
+
+    return fail(
+      req,
+      res,
+      'register',
+      'Server error. Check the terminal.',
+      500
+    );
   }
 };
 
-// LOGIN
 export const login = async (req, res) => {
   try {
-    const { email, password } = req.body || {};
+    const { email, password } = req.body;
 
-    if (typeof email !== "string" || typeof password !== "string") {
-      return res.status(400).json({
-        message: "Email and password required"
-      });
+    if (!email || !password) {
+      return fail(
+        req,
+        res,
+        'login',
+        'Enter your email and password.'
+      );
     }
 
-    const user = await User.findOne({
-      where: { email: email.trim().toLowerCase() },
-      include: [{
-        model: Role,
-        as: "roles",
-        attributes: ["id", "role_name"],
-        through: { attributes: [] }
-      }]
-    });
+    const rows = await select(
+      'SELECT id, name, email, password FROM users WHERE email = ?',
+      [email]
+    );
 
-    if (!user || !(await bcrypt.compare(password, user.password))) {
-      return res.status(401).json({
-        message: "Invalid email or password"
-      });
+    const user = rows[0];
+
+    if (
+      !user ||
+      !(await bcrypt.compare(password, user.password))
+    ) {
+      return fail(
+        req,
+        res,
+        'login',
+        'Wrong email or password.',
+        401
+      );
     }
 
-    if (!req.session) {
-      return res.status(500).json({
-        message: "Session is not configured"
-      });
-    }
-
+    // Regenerate session after successful authentication.
     req.session.regenerate((error) => {
       if (error) {
-        return res.status(500).json({
-          message: "Login failed"
-        });
+        console.error('Session regeneration error:', error);
+
+        return fail(
+          req,
+          res,
+          'login',
+          'Unable to create login session.',
+          500
+        );
       }
 
+      // Use the same session property as the existing middleware.
       req.session.userId = user.id;
 
+      // Save before redirecting or responding.
       req.session.save((saveError) => {
         if (saveError) {
-          return res.status(500).json({
-            message: "Login failed"
-          });
+          console.error('Session save error:', saveError);
+
+          return fail(
+            req,
+            res,
+            'login',
+            'Unable to save login session.',
+            500
+          );
+        }
+
+        if (isForm(req)) {
+          return res.redirect('/workforce');
         }
 
         return res.json({
-          message: "Login successful",
-          user: {
-            id: user.id,
-            name: user.name,
-            email: user.email,
-            roles: user.roles.map(role => role.role_name)
-          }
+          message: 'Logged in',
+          userId: user.id
         });
       });
     });
+
   } catch (error) {
-    console.error("Login error:", error);
-    return res.status(500).json({
-      message: "Login failed"
-    });
+    console.error('Login error:', error);
+
+    return fail(
+      req,
+      res,
+      'login',
+      'Server error. Check the terminal.',
+      500
+    );
   }
 };
 
-// LOGOUT
 export const logout = (req, res) => {
   if (!req.session) {
-    return res.status(500).json({
-      message: "Session is not configured"
-    });
+    return res.redirect('/login');
   }
 
   req.session.destroy((error) => {
     if (error) {
-      return res.status(500).json({
-        message: "Logout failed"
-      });
+      console.error('Logout error:', error);
+      return res.status(500).send('Unable to log out.');
     }
 
-    res.clearCookie("buildora.sid");
-    return res.json({
-      message: "Logout successful"
-    });
+    res.clearCookie('connect.sid');
+
+    if (isForm(req) || req.method === 'GET') {
+      return res.redirect('/login');
+    }
+
+    return res.json({ message: 'Logged out' });
   });
 };
