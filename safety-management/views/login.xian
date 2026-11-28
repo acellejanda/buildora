@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#25323d">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="/css/tailwind.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-[#efeee9] font-['Archivo',sans-serif] text-[#25323d] antialiased selection:bg-[#f9e8ac]">
+  <main class="grid min-h-screen lg:grid-cols-[minmax(0,1.03fr)_minmax(0,0.97fr)]">
+    <!-- BUILDORA brand panel: follows the original diagonal stripe logo from Buildora.html. -->
+    <section class="relative hidden min-h-screen flex-col justify-between overflow-hidden bg-[#25323d] px-10 py-10 text-white lg:flex xl:px-16 xl:py-12" aria-label="Buildora Safety Compliance">
+      <div aria-hidden="true" class="pointer-events-none absolute -right-48 top-1/4 h-[520px] w-[520px] rounded-full border border-white/10"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -right-32 top-[31%] h-[350px] w-[350px] rounded-full border border-[#f2b705]/20"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-24 -left-28 h-56 w-56 rounded-full bg-[#f2b705]/[0.04]"></div>
+      <a href="/" class="relative inline-flex w-fit items-center gap-2.5" aria-label="BUILDORA home">
+        <span aria-hidden="true" class="block h-[28px] w-[14px] shrink-0 bg-[repeating-linear-gradient(135deg,#f2b705_0_5px,#1c252c_5px_10px)]"></span>
+        <span class="text-[27px] font-extrabold leading-none tracking-[0.02em] [font-stretch:75%]">BUILDORA</span>
+      </a>
+      <div class="relative mb-12 max-w-[550px]">
+        <div class="mb-7 inline-flex items-center gap-2.5"><span class="h-[2px] w-7 bg-[#f2b705]"></span><span class="text-[11px] font-extrabold uppercase tracking-[0.21em] text-[#f2b705]">Safety compliance management</span></div>
+        <h1 class="text-[42px] font-extrabold leading-[1.08] tracking-[-0.04em] xl:text-[56px]">Build safer.<br><span class="text-[#f2b705]">Work better.</span></h1>
+        <p class="mt-6 max-w-md text-[15px] leading-7 text-[#c5ced5]">One place for construction-site incidents, inspections, hazard reporting, training and protective equipment.</p>
+        <div class="mt-10 h-px max-w-sm bg-white/15"></div>
+        <div class="mt-5 flex items-center gap-2 text-xs font-medium tracking-wide text-[#b4c0c8]">
+          <svg aria-hidden="true" class="h-4 w-4 text-[#f2b705]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Built for your on-site safety team
+        </div>
+      </div>
+      <div class="relative flex items-center justify-between border-t border-white/10 pt-5 text-[11px] text-[#94a5b0]"><span>BUILDORA / SAFETY WORKSPACE</span><span>© 2026 BUILDORA</span></div>
+    </section>
+    <!-- Login presentation only; the login form IDs and API are unchanged. -->
+    <section class="flex min-h-screen flex-col justify-center px-5 py-10 sm:px-9 lg:px-12 xl:px-20">
+      <div class="mx-auto w-full max-w-[425px]">
+        <a href="/" class="mb-9 inline-flex items-center gap-2.5 lg:hidden" aria-label="BUILDORA home">
+          <span aria-hidden="true" class="block h-6 w-3 shrink-0 bg-[repeating-linear-gradient(135deg,#f2b705_0_5px,#25323d_5px_10px)]"></span>
+          <span class="text-[23px] font-extrabold tracking-[0.02em] [font-stretch:75%]">BUILDORA</span>
+        </a>
+        <div class="rounded-xl border border-[#d9d6cf] bg-[#fbfaf8] px-6 py-8 shadow-[0_12px_45px_rgba(24,34,42,0.06)] sm:px-9 sm:py-9">
+          <div class="mb-6 h-1 w-11 rounded-full bg-[#f2b705]"></div>
+          <p class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#997119]">Welcome back</p>
+          <h2 class="mt-2 text-[27px] font-extrabold leading-tight tracking-[-0.03em] sm:text-[30px]">Sign in to Buildora</h2>
+          <p class="mt-2 text-[13px] leading-5 text-[#65727c]">Access the Safety workspace using your assigned team account.</p>
+          <form id="login-form" class="mt-7 space-y-4">
+            <div>
+              <label for="email" class="mb-1.5 block text-[13px] font-bold">Email address</label>
+              <input id="email" name="email" type="email" autocomplete="username" inputmode="email" placeholder="name@company.com" required class="block h-[44px] w-full rounded-lg border border-[#d5d6d2] bg-white px-3.5 text-[14px] text-[#25323d] outline-none transition placeholder:text-[#9ba5aa] focus:border-[#ba8d12] focus:ring-2 focus:ring-[#f2b705]/20">
+            </div>
+            <div>
+              <label for="password" class="mb-1.5 block text-[13px] font-bold">Password</label>
+              <div class="relative">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required class="block h-[44px] w-full rounded-lg border border-[#d5d6d2] bg-white py-2 pl-3.5 pr-[52px] text-[14px] text-[#25323d] outline-none transition placeholder:text-[#9ba5aa] focus:border-[#ba8d12] focus:ring-2 focus:ring-[#f2b705]/20">
+                <button id="toggle-password" type="button" title="Show password" aria-label="Show password" aria-controls="password" aria-pressed="false" class="absolute inset-y-0 right-1 flex w-11 items-center justify-center rounded-lg text-[#65727c] transition hover:bg-[#f3f1eb] hover:text-[#25323d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#f2b705]">
+                  <svg id="icon-eye" class="h-[19px] w-[19px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12a1 1 0 0 1 0-.98 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .98 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="11.5" r="3"/></svg>
+                  <svg id="icon-eye-off" class="hidden h-[19px] w-[19px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c4.6 0 8.5 2.7 10 7-0.58 1.7-1.65 3.2-3.08 4.36"/><path d="M6.6 6.6C4.5 7.7 2.9 9.6 2 12c1.5 4.3 5.4 7 10 7 1.8 0 3.4-.4 4.8-1.2"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="m3 3 18 18"/></svg>
+                </button>
+              </div>
+            </div>
+            <p id="login-error" role="alert" aria-live="polite" class="min-h-[19px] text-[12px] font-medium leading-5 text-red-700"></p>
+            <button id="signin" type="submit" class="flex h-[45px] w-full items-center justify-center rounded-lg bg-[#25323d] text-[13px] font-bold text-white shadow-sm transition hover:bg-[#354652] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b68b12] disabled:cursor-not-allowed disabled:opacity-60">Sign in</button>
+          </form>
+          <div class="mt-7 flex items-start gap-2 border-t border-[#e6e3dc] pt-5 text-[12px] leading-5 text-[#71808a]">
+            <svg aria-hidden="true" class="mt-0.5 h-[15px] w-[15px] shrink-0 text-[#8e752f]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Account access is managed by your Buildora administrator.</span>
+          </div>
+        </div>
+        <p class="mt-5 text-center text-[11px] tracking-wide text-[#8c969b]">BUILDORA · Safety Compliance Management</p>
+      </div>
+    </section>
+  </main>
+  <script src="/js/login.js?v=20261117-toggle-fixed" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+BUILDORA SAFETY - COMPLETE CARDS FIRST / ROUTE REPAIR
+
+1. STOP the running Node process (Ctrl+C).
+2. BACK UP C:\laragon\www\buildora-safety and preserve your existing .env.
+3. Extract ALL files from this ZIP directly into C:\laragon\www\buildora-safety\ and CHOOSE REPLACE/OVERWRITE EXISTING FILES. Do NOT extract to a nested folder.
+4. In PowerShell:
+   cd C:\laragon\www\buildora-safety
+   .\VERIFY_ROUTES.ps1
+   npm run xian
+   If PowerShell blocks scripts, run: powershell -ExecutionPolicy Bypass -File .\VERIFY_ROUTES.ps1
+5. Confirm routes\index.js contains import auth from './auth.js'; NOT ../../middleware/auth.js.
+6. Refresh browser with Ctrl+Shift+R.
+
+No database import/reset is required for this route repair. Keep .env.
+Syntax and ZIP checks were run, but not a live MySQL/browser test.

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buildora</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e6e1;--panel:#f6f5f2;--ink:#1c252c;--mute:#5d6870;--line:#cfccc4;--steel:#26333d;--hi:#f2b705;--ok:#2f7d4f;--bad:#b3341f;--warn:#b7791f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161c21;--panel:#20282f;--ink:#ecebe6;--mute:#9aa5ad;--line:#35414a;--steel:#0f1418;--ok:#5fbf85;--bad:#f07a63;--warn:#e0a94a}}
+:root[data-theme=dark]{--bg:#161c21;--panel:#20282f;--ink:#ecebe6;--mute:#9aa5ad;--line:#35414a;--steel:#0f1418;--ok:#5fbf85;--bad:#f07a63;--warn:#e0a94a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.45 Archivo,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+nav{background:var(--steel);color:#e9e7e1;padding:20px 12px;position:sticky;top:0;height:100vh}
+.logo{font:800 26px/1 Archivo;font-stretch:75%;letter-spacing:.5px;padding:0 10px 22px;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:26px;background:repeating-linear-gradient(135deg,var(--hi) 0 5px,#1c252c 5px 10px);display:block}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:10px 12px;border-radius:4px;cursor:pointer;border-left:4px solid transparent;opacity:.8}
+nav button:hover{opacity:1;background:#ffffff12}
+nav button[aria-current=true]{opacity:1;background:#ffffff14;border-left-color:var(--hi);font-weight:700}
+nav small{display:block;margin:24px 10px 0;color:#9aa5ad;font-size:12px}
+main{padding:28px 32px 48px;max-width:1100px;width:100%}
+h1{font:800 34px/1.05 Archivo;font-stretch:75%;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--steel);padding:12px 14px;border-radius:3px}
+.kpi.hi{border-top-color:var(--hi)}.kpi.bad{border-top-color:var(--bad)}
+.kpi b{display:block;font:700 28px/1.1 Archivo;font-stretch:80%}
+.kpi span{color:var(--mute);font-size:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:18px}
+.card h2{font:700 17px Archivo;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mute{color:var(--mute)}
+.btn{font:600 13px Archivo;padding:6px 12px;border:1px solid var(--steel);background:var(--steel);color:#fff;border-radius:3px;cursor:pointer}
+.btn.alt{background:none;color:var(--ink);border-color:var(--line)}
+.btn.hi{background:var(--hi);color:#1c252c;border-color:var(--hi)}
+.btn:focus-visible,nav button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:1px}
+select,input{font:inherit;padding:5px 8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;background:var(--steel)}
+.bar.hi i{background:var(--hi)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--steel);color:#fff;padding:10px 16px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;border-left:4px solid var(--hi)}
+.toast.on{opacity:1}
+@media(max-width:800px){.app{grid-template-columns:1fr}nav{position:static;height:auto;display:flex;overflow-x:auto;padding:12px 8px 8px}nav .logo,nav small{display:none}nav button{width:auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent}nav button[aria-current=true]{border-bottom-color:var(--hi)}main{padding:20px 14px 40px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav id="nav" aria-label="Modules"><div class="logo"><i></i>BUILDORA</div></nav>
+<main id="main"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const TODAY=new Date('2026-10-25');
+const sites=['Harbor Tower','Riverside Bridge','Eastgate Depot'];
+let W=[
+{id:'W01',n:'Marco Reyes',t:'Carpenter',s:0,at:'Present',rate:24,hrs:42,tr:{'Working at heights':'2027-03-10','First aid':'2026-12-01'}},
+{id:'W02',n:'Lena Okafor',t:'Electrician',s:0,at:'Present',rate:31,hrs:40,tr:{'Electrical safety':'2027-01-15','First aid':'2026-11-05'}},
+{id:'W03',n:'Dan Whitlock',t:'Crane operator',s:1,at:'Present',rate:36,hrs:46,tr:{'Crane license':'2026-11-20','Rigging':'2027-06-30'}},
+{id:'W04',n:'Aiko Tanaka',t:'Welder',s:1,at:'Late',rate:29,hrs:38,tr:{'Hot work permit':'2026-10-12','First aid':'2027-02-02'}},
+{id:'W05',n:'Samir Haddad',t:'Mason',s:2,at:'Absent',rate:22,hrs:32,tr:{'Working at heights':'2026-10-30'}},
+{id:'W06',n:'Priya Nair',t:'Site engineer',s:2,at:'Present',rate:42,hrs:40,tr:{'First aid':'2027-05-19','Confined space':'2027-04-08'}},
+{id:'W07',n:'Tomas Brandt',t:'Laborer',s:0,at:'Present',rate:18,hrs:44,tr:{'Site induction':'2027-08-01'}},
+{id:'W08',n:'Grace Mwale',t:'Laborer',s:2,at:'Present',rate:18,hrs:40,tr:{'Site induction':'2027-08-01'}}];
+const crews=[['Formwork crew',120,134],['Electrical rough-in',80,66],['Steel erection',60,58],['Masonry',95,71],['Earthworks',150,162]];
+let tasks=[['Pour level 4 slab',0,'In progress',65],['Install cable trays',0,'In progress',40],['Weld bridge girders',1,'In progress',55],['Crane inspection',1,'Blocked',10],['Pour footings',2,'Done',100],['Block wall, bay C',2,'In progress',30]];
+const mats=[['Concrete C30 (m³)',420,310,'ok'],['Rebar 16mm (t)',60,18,'warn'],['Structural steel (t)',140,122,'ok'],['Cement blocks',9000,1200,'bad']];
+const equip=[['Tower crane TC-2',0,'In use'],['Excavator EX-14',2,'In use'],['Welding rig WR-3',1,'Maintenance'],['Scissor lift SL-6',0,'Available']];
+let incidents=[['2026-10-21','Near miss: dropped tool from level 3',0,'Open'],['2026-10-14','Missing guardrail, east edge',1,'Closed'],['2026-10-09','Minor cut, first aid given',2,'Closed']];
+let inspections=[['Scaffold check',0,'2026-10-27'],['Lifting gear',1,'2026-10-29'],['Electrical panel audit',2,'2026-11-03']];
+let approved=false,role='Admin',sel=0;
+const ACCESS={Admin:['overview','workforce','safety','productivity','projects','payroll'],Foreman:['overview','workforce','safety','productivity','projects','worker'],Worker:['worker']};
+ACCESS.Foreman.pop();
+const dayData=[['Mon',58,61],['Tue',60,57],['Wed',62,66],['Thu',60,52],['Fri',64,70],['Sat',40,38]];
+function chart(){const X=420;return `<svg viewBox="0 0 ${X} 180" style="width:100%;max-width:560px" role="img" aria-label="Daily output versus plan">`+dayData.map((d,i)=>{const x=20+i*66,hp=d[1]*1.8,ha=d[2]*1.8;return `<rect x="${x}" y="${150-hp}" width="22" height="${hp}" fill="var(--line)"/><rect x="${x+24}" y="${150-ha}" width="22" height="${ha}" fill="${d[2]>=d[1]?'var(--hi)':'var(--steel)'}"/><text x="${x+23}" y="170" text-anchor="middle" font-size="12" fill="var(--mute)">${d[0]}</text>`}).join('')+`<line x1="10" x2="${X}" y1="150" y2="150" stroke="var(--mute)"/></svg>`}
+
+const $=s=>document.querySelector(s);
+const days=d=>Math.round((new Date(d)-TODAY)/864e5);
+const money=n=>'$'+n.toLocaleString('en-US',{maximumFractionDigits:0});
+const pay=w=>{const ot=Math.max(0,w.hrs-40),reg=w.hrs-ot;return{reg,ot,gross:reg*w.rate+ot*w.rate*1.25}};
+const certState=w=>{let worst=999,what='';for(const k in w.tr){const d=days(w.tr[k]);if(d<worst){worst=d;what=k}}return{d:worst,what,cls:worst<0?'bad':worst<=45?'warn':'ok',label:worst<0?'Expired':worst<=45?'Expiring':'Valid'}};
+const tag=(c,t)=>`<span class="tag ${c}">${t}</span>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+const kpi=(v,l,c='')=>`<div class="kpi ${c}"><b>${v}</b><span>${l}</span></div>`;
+const head=(t,s)=>`<h1>${t}</h1><p class="sub">${s}</p>`;
+const prodIdx=()=>Math.round(crews.reduce((a,c)=>a+c[2],0)/crews.reduce((a,c)=>a+c[1],0)*100);
+const payroll=()=>W.reduce((a,w)=>a+pay(w).gross,0);
+
+const views={
+overview(){
+ const present=W.filter(w=>w.at!='Absent').length,bad=W.filter(w=>certState(w).cls=='bad').length;
+ return head('Site overview','Saturday shift snapshot across 3 active projects.')+
+ `<div class="kpis">${kpi(present+'/'+W.length,'Workers on site')}${kpi(bad,'Expired certifications',bad?'bad':'')}${kpi(incidents.filter(i=>i[3]=='Open').length,'Open incidents','hi')}${kpi(prodIdx()+'%','Output vs plan')}${kpi(money(payroll()),'Payroll this week')}</div>
+ <div class="grid2"><div class="card"><h2>Project progress</h2>${sites.map((s,i)=>{const ts=tasks.filter(t=>t[1]==i),p=Math.round(ts.reduce((a,t)=>a+t[3],0)/ts.length);return `<p style="margin:8px 0 4px">${s} <span class="mute">${p}%</span></p><div class="bar hi"><i style="width:${p}%"></i></div>`}).join('')}</div>
+ <div class="card"><h2>Needs attention</h2><ul style="margin:0;padding-left:18px;line-height:1.8">
+ ${W.filter(w=>certState(w).cls!='ok').map(w=>`<li>${w.n}: ${certState(w).what} ${certState(w).cls=='bad'?'has expired':'expires soon'}</li>`).join('')}
+ ${tasks.filter(t=>t[2]=='Blocked').map(t=>`<li>Task blocked: ${t[0]}</li>`).join('')}
+ ${mats.filter(m=>m[3]=='bad').map(m=>`<li>Low on ${m[0]}</li>`).join('')}</ul></div></div>`},
+workforce(){
+ return head('Workforce','Attendance, assignments and who is where today.')+
+ `<div class="kpis">${kpi(W.filter(w=>w.at=='Present').length,'Present')}${kpi(W.filter(w=>w.at=='Late').length,'Late')}${kpi(W.filter(w=>w.at=='Absent').length,'Absent','bad')}</div>
+ <div class="card scroll"><h2>Crew roster</h2><table><tr><th>Worker</th><th>Trade</th><th>Assigned site</th><th>Attendance</th><th></th></tr>
+ ${W.map((w,i)=>`<tr><td><button class="btn alt" data-w="${i}">${w.n}</button></td><td>${w.t}</td><td><select data-site="${i}" aria-label="Site for ${w.n}">${sites.map((s,j)=>`<option value="${j}" ${j==w.s?'selected':''}>${s}</option>`).join('')}</select></td><td>${tag(w.at=='Present'?'ok':w.at=='Late'?'warn':'bad',w.at)}</td><td><button class="btn alt" data-cycle="${i}">Change</button></td></tr>`).join('')}</table></div>`},
+safety(){
+ return head('Safety compliance','Certifications, inspections and incidents.')+
+ `<div class="card scroll"><h2>Certifications</h2><table><tr><th>Worker</th><th>Earliest expiry</th><th>Date</th><th>Status</th><th></th></tr>
+ ${W.map((w,i)=>{const c=certState(w);return `<tr><td><b>${w.n}</b></td><td>${c.what}</td><td>${w.tr[c.what]}</td><td>${tag(c.cls,c.label)}</td><td>${c.cls!='ok'?`<button class="btn alt" data-renew="${i}">Mark renewed</button>`:''}</td></tr>`}).join('')}</table></div>
+ <div class="grid2"><div class="card scroll"><h2>Upcoming inspections</h2><table>${inspections.map(x=>`<tr><td>${x[0]}</td><td>${sites[x[1]]}</td><td>${x[2]}</td></tr>`).join('')}</table></div>
+ <div class="card"><h2>Report an incident</h2><div class="row"><input id="inc" placeholder="What happened?" style="flex:1;min-width:140px"><select id="incs">${sites.map((s,j)=>`<option value="${j}">${s}</option>`).join('')}</select><button class="btn hi" id="incb">Log incident</button></div></div></div>
+ <div class="card scroll"><h2>Incident log</h2><table><tr><th>Date</th><th>Description</th><th>Site</th><th>Status</th><th></th></tr>${incidents.map((x,i)=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${sites[x[2]]}</td><td>${tag(x[3]=='Open'?'bad':'ok',x[3])}</td><td>${x[3]=='Open'?`<button class="btn alt" data-close="${i}">Close</button>`:''}</td></tr>`).join('')}</table></div>`},
+productivity(){
+ const t=crews.reduce((a,c)=>a+c[2],0),p=crews.reduce((a,c)=>a+c[1],0);
+ return head('Labor productivity','Output against plan, in work units per day.')+
+ `<div class="kpis">${kpi(prodIdx()+'%','Overall output vs plan','hi')}${kpi(W.reduce((a,w)=>a+w.hrs,0),'Hours logged this week')}${kpi(Math.round(t/W.reduce((a,w)=>a+w.hrs,0)*10)/10,'Units per labor hour')}</div>
+ <div class="card"><h2>Crew output</h2>${crews.map(c=>{const r=Math.round(c[2]/c[1]*100);return `<div style="margin:12px 0"><div class="row" style="justify-content:space-between"><span>${c[0]}</span><span class="${r>=100?'ok':r<85?'bad':'warn'}"><b>${c[2]}</b> of ${c[1]} planned (${r}%)</span></div><div class="bar ${r>=100?'':'hi'}"><i style="width:${Math.min(r,100)}%"></i></div></div>`}).join('')}</div>
+ <div class="card"><h2>Daily output vs plan</h2>${chart()}<p class="mute" style="margin:4px 0 0">Grey is the plan. Yellow met the plan, dark fell short.</p></div>
+ <div class="card"><h2>Log hours</h2><div class="row"><select id="lw">${W.map((w,i)=>`<option value="${i}">${w.n}</option>`).join('')}</select><input id="lh" type="number" min="1" max="16" value="8" style="width:70px" aria-label="Hours"><button class="btn hi" id="lb">Add hours</button></div></div>`},
+worker(){
+ const w=W[sel],p=pay(w),c=certState(w);
+ return `<div class="row">${role!='Worker'?'<button class="btn alt" data-v="workforce">Back to roster</button>':''}</div>`+head(w.n,w.t+' on '+sites[w.s])+
+ `<div class="kpis">${kpi(w.at,'Attendance today')}${kpi(w.hrs+' h','Hours this week')}${kpi(money(p.gross),'Gross pay this week','hi')}${kpi(c.label,'Certification status',c.cls=='bad'?'bad':'')}</div>
+ <div class="card scroll"><h2>Certifications</h2><table><tr><th>Certification</th><th>Expires</th><th>Days left</th><th>Status</th></tr>${Object.keys(w.tr).map(k=>{const d=days(w.tr[k]),s=d<0?['bad','Expired']:d<=45?['warn','Expiring']:['ok','Valid'];return `<tr><td>${k}</td><td>${w.tr[k]}</td><td>${d}</td><td>${tag(s[0],s[1])}</td></tr>`}).join('')}</table></div>
+ <div class="card"><h2>Pay breakdown</h2><p style="margin:0">${p.reg} regular hours at ${money(w.rate)} and ${p.ot} overtime hours at ${money(w.rate*1.25)}.</p></div>`},
+projects(){
+ return head('Projects & resources','Tasks, materials and equipment by project.')+
+ `<div class="card scroll"><h2>Tasks</h2><table><tr><th>Task</th><th>Project</th><th>Status</th><th>Progress</th><th></th></tr>
+ ${tasks.map((t,i)=>`<tr><td><b>${t[0]}</b></td><td>${sites[t[1]]}</td><td>${tag(t[2]=='Done'?'ok':t[2]=='Blocked'?'bad':'warn',t[2])}</td><td><div class="bar hi"><i style="width:${t[3]}%"></i></div></td><td>${t[2]=='In progress'?`<button class="btn alt" data-adv="${i}">+10%</button>`:''}</td></tr>`).join('')}</table></div>
+ <div class="grid2"><div class="card scroll"><h2>Materials</h2><table><tr><th>Item</th><th>Ordered</th><th>On hand</th></tr>${mats.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td><td class="${m[3]}"><b>${m[2]}</b></td></tr>`).join('')}</table></div>
+ <div class="card scroll"><h2>Equipment</h2><table>${equip.map(e=>`<tr><td>${e[0]}</td><td>${sites[e[1]]}</td><td>${tag(e[2]=='Available'?'ok':e[2]=='Maintenance'?'bad':'warn',e[2])}</td></tr>`).join('')}</table></div></div>`},
+payroll(){
+ const g=payroll(),ot=W.reduce((a,w)=>a+pay(w).ot*w.rate*1.25,0);
+ return head('Payroll & finance','Weekly wages with overtime at 1.25× after 40 hours.')+
+ `<div class="kpis">${kpi(money(g),'Gross payroll','hi')}${kpi(money(ot),'Overtime cost')}${kpi(approved?'Approved':'Pending','Payroll status',approved?'':'bad')}</div>
+ <div class="card scroll"><h2>Weekly payroll <button class="btn ${approved?'alt':'hi'}" id="ap">${approved?'Approved':'Approve payroll'}</button></h2><table><tr><th>Worker</th><th>Rate/h</th><th>Regular h</th><th>OT h</th><th>Gross</th></tr>
+ ${W.map(w=>{const p=pay(w);return `<tr><td><b>${w.n}</b></td><td>${money(w.rate)}</td><td>${p.reg}</td><td>${p.ot||'–'}</td><td><b>${money(p.gross)}</b></td></tr>`}).join('')}</table></div>
+ <div class="card scroll"><h2>Labor cost by project</h2><table>${sites.map((s,i)=>{const v=W.filter(w=>w.s==i).reduce((a,w)=>a+pay(w).gross,0);return `<tr><td>${s}</td><td style="width:60%"><div class="bar"><i style="width:${v/g*100}%"></i></div></td><td><b>${money(v)}</b></td></tr>`}).join('')}</table></div>`}
+};
+const names={worker:'My profile',overview:'Overview',workforce:'Workforce',safety:'Safety',productivity:'Productivity',projects:'Projects',payroll:'Payroll'};
+let cur=(location.hash||'#overview').slice(1);if(!views[cur])cur='overview';
+function nav(){$('#nav').innerHTML='<div class="logo"><i></i>BUILDORA</div>'+Object.keys(names).filter(k=>ACCESS[role].includes(k)).map(k=>`<button data-v="${k}" ${k==cur?'aria-current="true"':''}>${names[k]}</button>`).join('')+'<small>View as<select id="role" aria-label="Role" style="width:100%;margin-top:6px">'+Object.keys(ACCESS).map(r=>`<option ${r==role?'selected':''}>${r}</option>`).join('')+'</select></small>'}
+function render(){nav();$('#main').innerHTML=views[cur]()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.w!==undefined){sel=+d.w;cur='worker';render();scrollTo(0,0)}else if(d.v){cur=d.v;render();scrollTo(0,0)}
+ else if(d.cycle){const w=W[d.cycle],o=['Present','Late','Absent'];w.at=o[(o.indexOf(w.at)+1)%3];render()}
+ else if(d.renew){const w=W[d.renew];for(const k in w.tr)if(days(w.tr[k])<=45)w.tr[k]='2028-10-25';render();toast('Certification renewed for '+w.n)}
+ else if(d.close){incidents[d.close][3]='Closed';render();toast('Incident closed')}
+ else if(d.adv){const t=tasks[d.adv];t[3]=Math.min(100,t[3]+10);if(t[3]==100)t[2]='Done';render()}
+ else if(b.id=='incb'){const v=$('#inc').value.trim();if(!v){toast('Describe the incident first');return}incidents.unshift(['2026-10-25',v,+$('#incs').value,'Open']);render();toast('Incident logged')}
+ else if(b.id=='lb'){const w=W[$('#lw').value],h=+$('#lh').value;if(h>0){w.hrs+=h;render();toast(h+' hours added for '+w.n)}}
+ else if(b.id=='ap'){approved=!approved;render();toast(approved?'Payroll approved':'Approval removed')}
+});
+document.addEventListener('change',e=>{if(e.target.id=='role'){role=e.target.value;sel=0;cur=ACCESS[role][0];render();return}if(e.target.dataset.site!==undefined){W[e.target.dataset.site].s=+e.target.value;toast('Assignment updated')}});
+render();
+</script>
+</body>
+</html>

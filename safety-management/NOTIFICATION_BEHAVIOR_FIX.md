@@ -1,0 +1,1 @@
+Notification behavior: Unread is the default view. Individual Mark as read only marks the clicked notification and removes it from Unread; other unread items remain. Read and All tabs retain history. No database/schema changes.
