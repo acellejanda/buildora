@@ -1,4 +1,4 @@
-import { kinds, list, save, archive, restore, purge, lookups, summary, exportCsv, allowedKinds, canCreate, canManage, errorResponse } from '../../services/buildoraApi.js';
+import { kinds, list, save, archive, restore, purge, lookups, recentWorkers, summary, exportCsv, allowedKinds, canCreate, canManage, errorResponse } from '../../services/buildoraApi.js';
 
 const trap = fn => async (req,res) => { try { await fn(req,res); } catch(e) { errorResponse(e,res); } };
 const validId = id => /^[1-9]\d*$/.test(String(id)) && Number.isSafeInteger(Number(id));
@@ -49,4 +49,10 @@ export const bootstrap = trap(async(req,res)=>{
     summary: await summary(req)
   });
 });
+export const workerNotifications = trap(async (req, res) => {
+  if (!canManage(req)) return res.status(403).json({ message: 'Not allowed.' });
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.json({ rows: await recentWorkers() });
+});
+
 export const stats = trap(async(req,res)=>res.json(await summary(req)));

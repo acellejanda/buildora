@@ -9,7 +9,7 @@ import { correctiveActionController } from '../../controllers/safety/correctiveA
 import { trainingController } from '../../controllers/safety/trainingController.js';
 import { ppeController } from '../../controllers/safety/ppeController.js';
 import { certificationController } from '../../controllers/safety/certificationController.js';
-import { bootstrap, stats } from '../../controllers/safety/reportController.js';
+import { bootstrap, stats, workerNotifications } from '../../controllers/safety/reportController.js';
 import { activityList } from '../../controllers/safety/activityController.js';
 
 const router = Router();
@@ -22,6 +22,7 @@ const api = Router();
 api.use(requireAuth,requireSafety);
 api.get('/bootstrap', bootstrap);
 api.get('/summary', stats);
+api.get('/worker-notifications', workerNotifications);
 api.get('/activity', activityList);
 const modules = {
   incidents:incidentController, inspections:inspectionController, hazards:hazardController,

@@ -271,6 +271,17 @@ export async function purge(req, kind, id) {
   } catch (e) { await transaction.rollback(); throw e; }
 }
 
+export async function recentWorkers() {
+  return sequelize.query(`
+    SELECT id, CONCAT_WS(' ', first_name, last_name) AS name,
+           UNIX_TIMESTAMP(created_at) * 1000 AS created_ms
+    FROM workers
+    WHERE created_at >= CURRENT_TIMESTAMP - INTERVAL 14 DAY
+    ORDER BY created_at DESC, id DESC
+    LIMIT 70
+  `, { type: QueryTypes.SELECT });
+}
+
 export async function lookups(req) {
   const uid = req.identity.id;
   const admin = isOfficer(req);

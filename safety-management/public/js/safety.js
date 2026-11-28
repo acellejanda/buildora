@@ -138,6 +138,16 @@
   const isClosed = v => /^(Closed|Resolved|Completed|Cancelled|Returned|Replaced|Passed|Revoked)$/i.test(String(v || ''));
 
   function notificationFromRow(kind, row) {
+    if (kind === 'workers') {
+      return {
+        key: `workers:${row.id}`,
+        kind,
+        title: 'New worker added',
+        message: row.name,
+        priority: false,
+        date: new Date(Number(row.created_ms))
+      };
+    }
     const changed = dateOf(row.updated_at || row.created_at);
     const created = dateOf(row.created_at);
     const recent = changed && (Date.now() - changed.getTime() <= notificationWindowMs) && (Date.now() >= changed.getTime() - 60 * 60 * 1000);
@@ -226,8 +236,8 @@
     $('#notification-list').innerHTML = filtered.length ? filtered.slice(0, 50).map(n => {
       const isRead = state.readNotifications.has(n.key);
       return `<article class="mb-1 rounded-lg border border-[#e8e3d8] ${isRead ? 'bg-[#f5f4f0]' : 'bg-white'} p-3">
-      <div class="flex items-start gap-2.5"><span class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${isRead ? 'bg-[#e6e8e8] text-[#69747a]' : 'bg-[#f8edca] text-[#92701a]'}">${ico(n.kind, 'h-[16px] w-[16px]')}</span><div class="min-w-0 flex-1"><p class="break-words text-[12px] ${isRead ? 'font-medium' : 'font-extrabold'} text-[#25323d]">${escape(n.title)} ${isRead ? '<span class="text-[10px] text-[#738088]">· Read</span>' : '<span class="text-[10px] text-[#a27613]">· New</span>'}</p><p class="mt-1 break-words text-[11px] leading-4 text-[#5b6871]">${escape(n.message)}</p><p class="mt-1 text-[10px] font-semibold text-[#849099]">${escape(state.data.kinds[n.kind]?.title || 'Projects')} · ${escape(formatNotifyDate(n.date))}</p></div></div>
-      <div class="mt-2 flex items-center justify-end gap-2">${isRead ? '' : `<button type="button" data-notif-read="${escape(n.key)}" class="rounded-md px-2 py-1.5 text-[11px] font-bold text-[#68737a] hover:bg-[#ecebe7]">Mark as read</button>`}<button type="button" data-notif-view="${escape(n.key)}" class="rounded-md bg-[#25323d] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#394752]">View section</button></div></article>`;
+      <div class="flex items-start gap-2.5"><span class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${isRead ? 'bg-[#e6e8e8] text-[#69747a]' : 'bg-[#f8edca] text-[#92701a]'}">${ico(n.kind, 'h-[16px] w-[16px]')}</span><div class="min-w-0 flex-1"><p class="break-words text-[12px] ${isRead ? 'font-medium' : 'font-extrabold'} text-[#25323d]">${escape(n.title)} ${isRead ? '<span class="text-[10px] text-[#738088]">· Read</span>' : '<span class="text-[10px] text-[#a27613]">· New</span>'}</p><p class="mt-1 break-words text-[11px] leading-4 text-[#5b6871]">${escape(n.message)}</p><p class="mt-1 text-[10px] font-semibold text-[#849099]">${escape(state.data.kinds[n.kind]?.title || (n.kind === 'workers' ? 'Workforce Management' : 'Projects'))} · ${escape(formatNotifyDate(n.date))}</p></div></div>
+      <div class="mt-2 flex items-center justify-end gap-2">${isRead ? '' : `<button type="button" data-notif-read="${escape(n.key)}" class="rounded-md px-2 py-1.5 text-[11px] font-bold text-[#68737a] hover:bg-[#ecebe7]">Mark as read</button>`}${n.kind === 'workers' ? '' : `<button type="button" data-notif-view="${escape(n.key)}" class="rounded-md bg-[#25323d] px-2.5 py-1.5 text-[11px] font-bold text-white hover:bg-[#394752]">View section</button>`}</div></article>`;
     }).join('') : '<p class="px-4 py-9 text-center text-xs text-[#68737a]">No notifications in this view.</p>';
     drawNav();
   }
@@ -236,12 +246,20 @@
     state.notificationLoading = true;
     $('#notification-subtitle').textContent = 'Checking safety updates…';
     const kinds = Object.keys(state.data.kinds);
-    const results = await Promise.allSettled(kinds.map(kind => api(`${base}/${kind}?page=1&pageSize=12`)));
+    if (state.data.canManage) kinds.push('workers');
+    const results = await Promise.allSettled(kinds.map(kind => api(kind === 'workers'
+      ? `${base}/worker-notifications`
+      : `${base}/${kind}?page=1&pageSize=12`)));
     let anySuccess = false;
     const found = [];
     for (let i = 0; i < results.length; i++) {
       const result = results[i];
-      if (result.status !== 'fulfilled') continue;
+      if (result.status !== 'fulfilled') {
+        if (kinds[i] === 'workers') {
+          found.push(...state.notifications.filter(n => n.kind === 'workers'));
+        }
+        continue;
+      }
       anySuccess = true;
       for (const row of (result.value.rows || [])) {
         const notification = notificationFromRow(kinds[i], row);
