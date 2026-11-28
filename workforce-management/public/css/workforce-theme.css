@@ -1,0 +1,180 @@
+/* Shared BUILDORA Workforce presentation, matched to the supplied reference. */
+[hidden], .workforce-app .button.hidden, .workforce-app .btn.hidden { display: none !important; }
+:root {
+  color-scheme: light;
+  --bg: #e8e6e1;
+  --panel: #f6f5f2;
+  --ink: #1c252c;
+  --mute: #5d6870;
+  --line: #cfccc4;
+  --steel: #26333d;
+  --hi: #f2b705;
+  --ok: #2f7d4f;
+  --bad: #b3341f;
+  --warn: #a56816;
+  --navy: var(--ink);
+  --deep: var(--steel);
+  --deep-navy: var(--steel);
+  --orange: var(--hi);
+  --amber: var(--hi);
+  --yellow: var(--hi);
+  --steel-blue: var(--mute);
+  --page: var(--bg);
+  --surface: var(--panel);
+  --border: var(--line);
+}
+.workforce-app { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.5 "Segoe UI", Arial, sans-serif; }
+.workforce-app button, .workforce-app input, .workforce-app select, .workforce-app textarea { font-family: inherit; }
+.workforce-app button { cursor: pointer; }
+.workforce-app button:disabled { cursor: not-allowed; opacity: .5; }
+.workforce-app button:focus-visible, .workforce-app a:focus-visible, .workforce-app select:focus-visible, .workforce-app input:focus-visible, .workforce-app textarea:focus-visible { outline: 3px solid var(--hi); outline-offset: 2px; }
+.workforce-app #sidebar { width: 220px; background: var(--steel); color: #e9e7e1; border: 0; box-shadow: none; }
+.workforce-app .sidebar-brand, .workforce-app #sidebar .brand { padding: 24px 20px 21px; border-bottom: 0; }
+.workforce-app .brand-name { font-family: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif; font-size: 25px; font-weight: 800; letter-spacing: .2px; }
+.workforce-app .brand-logo, .workforce-app #sidebar .logo { width: 35px; height: 38px; border-radius: 3px; }
+.workforce-app .sidebar-tagline, .workforce-app .tagline { font-size: 8px; color: #aeb8bf; letter-spacing: 1.3px; }
+.workforce-app .sidebar-caption, .workforce-app .nav-caption { display: none; }
+.workforce-app #sidebar .sidebar-nav { overflow-y: auto; overflow-x: hidden; padding: 9px 12px; scrollbar-width: thin; }
+.workforce-app .nav, .workforce-app .nav-item { border: 0; border-left: 4px solid transparent; border-radius: 3px; padding: 10px 12px; min-height: 42px; gap: 10px; font-size: 14px; font-weight: 500; color: #c2c8cc; line-height: 1.5; }
+.workforce-app .nav:hover, .workforce-app .nav-item:hover { background: #ffffff0c; color: #fff; }
+.workforce-app .nav[aria-current=page], .workforce-app .nav-item[aria-current=page] { background: #ffffff14; border-left-color: var(--hi); box-shadow: none; color: #f6f5f2; font-weight: 700; }
+.workforce-app .nav svg, .workforce-app .nav-item svg { width: 15px; height: 15px; opacity: .75; }
+.workforce-app .nav[aria-current=page] svg, .workforce-app .nav-item[aria-current=page] svg { color: var(--hi); opacity: 1; }
+.workforce-app .sidebar-account, .workforce-app #sidebar .account { padding: 18px 20px; border-color: #ffffff16; }
+.workforce-app .sidebar-avatar, .workforce-app #sidebar .avatar { border-radius: 3px; background: #ffffff0c; color: var(--hi); }
+.workforce-app #sidebar .signout button, .workforce-app .sidebar-signout button { font-size: 12px; color: #d2d6d8; }
+.workforce-app .workspace-frame { margin-left: 220px; }
+.workforce-app .workspace-header { display: none; background: var(--bg); border-color: var(--line); }
+.workforce-app #mainContent { width: 100%; max-width: 1400px; padding: 28px 32px 40px; scroll-behavior: smooth; }
+.workforce-app #mainContent > div:first-child { margin-bottom: 24px; }
+.workforce-app #mainContent > div:first-child > div:first-child > p:first-child { display: none; }
+.workforce-app #pageTitle { color: var(--ink); font-family: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif; font-size: 34px; line-height: 1.12; font-weight: 800; letter-spacing: -.7px; margin-top: 0; }
+.workforce-app #description, .workforce-app #pageDescription { color: var(--mute); font-size: 14px; margin-top: 6px; }
+.workforce-app .card { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; box-shadow: none; }
+.workforce-app .card > div.border-b, .workforce-app .card > h2 { border-color: var(--line); }
+.workforce-app .card h2 { color: var(--ink); font-size: 16px; font-weight: 700; }
+.workforce-app .workspace-card { background: var(--steel); border-color: var(--steel); }
+.workforce-app .workspace-card h2 { color: #fff; }
+.workforce-app .workspace-card p:first-child { color: var(--hi); }
+.workforce-app .stat-card, .workforce-app #content article.card.border-t-2 { border-top: 4px solid var(--steel); border-radius: 3px; }
+.workforce-app #stats .stat-card:nth-child(2) { border-top-color: var(--ok); }
+.workforce-app #stats .stat-card:nth-child(3) { border-top-color: var(--hi); }
+.workforce-app #stats .stat-card:nth-child(4) { border-top-color: var(--bad); }
+.workforce-app #stats .stat-card p:nth-child(2), .workforce-app #content article.card.border-t-2 p:nth-child(2) { font-family: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif; color: var(--ink); font-size: 29px; line-height: 1.2; }
+.workforce-app .btn, .workforce-app .button { min-height: 34px; border: 1px solid var(--line); border-radius: 3px; padding: 6px 12px; background: var(--panel); color: var(--ink); font-size: 12px; font-weight: 600; gap: 7px; box-shadow: none; }
+.workforce-app .btn:hover, .workforce-app .button:hover { background: #eae8e2; border-color: #a5a49e; }
+.workforce-app .btn.primary, .workforce-app .button.primary { background: var(--hi); border-color: var(--hi); color: #1c252c; }
+.workforce-app .btn.primary:hover, .workforce-app .button.primary:hover { background: #e2aa00; border-color: #e2aa00; }
+.workforce-app .workspace-card .btn:not(.primary) { color: #fff; background: transparent; border-color: #ffffff40; }
+.workforce-app .field { min-height: 36px; border: 1px solid var(--line); background: #eeece6; color: var(--ink); border-radius: 3px; font-size: 13px; padding: 6px 9px; box-shadow: none; }
+.workforce-app .field:focus { outline: 2px solid var(--hi); outline-offset: 1px; border-color: #ad8b24; }
+.workforce-app label { color: var(--mute); }
+.workforce-app .badge, .workforce-app .pill { display: inline-block; border: 1px solid #9ca3a8; border-radius: 14px; padding: 1px 8px; background: transparent; color: var(--mute); font-size: 11px; font-weight: 600; line-height: 1.7; }
+.workforce-app .badge.good, .workforce-app .pill.good { background: transparent; border-color: var(--ok); color: var(--ok); }
+.workforce-app .badge.warn, .workforce-app .pill.warn { background: transparent; border-color: var(--warn); color: var(--warn); }
+.workforce-app .badge.bad, .workforce-app .pill.bad { background: transparent; border-color: var(--bad); color: var(--bad); }
+.workforce-app table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.workforce-app th { background: transparent; color: var(--mute); font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 600; border-bottom: 2px solid var(--line); padding: 10px 14px; white-space: nowrap; }
+.workforce-app td { color: var(--ink); padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+.workforce-app tbody tr:last-child td { border-bottom: 0; }
+.workforce-app tbody tr:hover { background: #e8e6e155; }
+.workforce-app td:last-child .btn { font-size: 11px; min-height: 30px; padding: 4px 9px; }
+.workforce-app #table, .workforce-app #recent { padding: 2px 16px 10px; }
+.workforce-app #filters { background: #f0eee8; border-bottom-color: var(--line); }
+.workforce-app #operations > div, .workforce-app #content .bg-\[\#F3F6FA\] { border-radius: 3px; background: #eeece6; border-color: var(--line); }
+.workforce-app .text-slate-500, .workforce-app .text-slate-600 { color: var(--mute); }
+.workforce-app #mainContent footer { font-size: 10px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 16px; }
+.workforce-app #accountAccessNote { border-color: #dec987; border-radius: 3px; background: #f6f0dc; color: #65552e; }
+.workforce-app #error { border: 1px solid #dfb3aa; border-left: 3px solid var(--bad); border-radius: 3px; background: #f8eae5; color: #8b2e20; }
+.workforce-app dialog { border: 1px solid var(--line); border-radius: 5px; padding: 0; background: var(--panel); color: var(--ink); box-shadow: 0 20px 80px #17212940; max-height: 90dvh; }
+.workforce-app dialog::backdrop { background: #1c252c99; }
+.workforce-app dialog > div:first-child { background: var(--steel); padding: 18px 22px; }
+.workforce-app dialog form { padding: 22px; }
+.workforce-app dialog h2 { font-size: 20px; }
+.workforce-app #toast { background: var(--steel); color: #fff; border-left: 4px solid var(--hi); border-radius: 3px; }
+.workforce-app .dt-picker { border-color: var(--line); border-radius: 3px; background: #eeece6; }
+.workforce-app .dt-picker svg { color: var(--steel); }
+.workforce-app .dt-picker .field { background: transparent; margin: 0; border: 0; }
+.workforce-app .dt-time select { border-radius: 3px; background: var(--panel); color: var(--ink); }
+.workforce-app .dt-shortcut { border-radius: 3px; background: #f5e5ab; color: #5d480b; }
+.workforce-app .dt-picker:focus-within { outline-color: var(--hi); }
+.workforce-app .dt-zone { color: var(--mute); }
+@media (min-width: 1600px) { .workforce-app #mainContent { padding: 32px 40px 48px; } }
+@media (max-width: 1023px) {
+  .workforce-app .workspace-frame { margin-left: 0; }
+  .workforce-app .workspace-header { display: flex; min-height: 54px; }
+  .workforce-app #mainContent { padding: 22px 20px 32px; }
+  .workforce-app #sidebar { box-shadow: 10px 0 40px #1c252c24; }
+}
+@media (max-width: 639px) {
+  .workforce-app #mainContent { padding: 20px 14px 28px; }
+  .workforce-app #pageTitle { font-size: 29px; }
+  .workforce-app #description, .workforce-app #pageDescription { font-size: 13px; }
+  .workforce-app #mainContent > div:first-child { align-items: flex-start; margin-bottom: 18px; }
+  .workforce-app #stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .workforce-app #stats .stat-card { padding: 13px; }
+  .workforce-app #stats .stat-card p:nth-child(2) { font-size: 25px; }
+  .workforce-app .btn, .workforce-app .button { min-height: 38px; }
+  .workforce-app .field, .workforce-app .dt-time select { font-size: 16px; }
+  .workforce-app #table, .workforce-app #recent { padding-left: 8px; padding-right: 8px; }
+  .workforce-app th, .workforce-app td { padding: 9px 10px; }
+  .workforce-app dialog form { padding: 16px; }
+  .workforce-app #toast { right: 14px; bottom: 14px; max-width: calc(100% - 28px); }
+}
+@media (max-height: 560px) {
+  .workforce-app .sidebar-brand, .workforce-app #sidebar .brand { padding: 12px 16px; }
+  .workforce-app .sidebar-account, .workforce-app #sidebar .account { padding: 10px 16px; }
+  .workforce-app .nav, .workforce-app .nav-item { min-height: 34px; padding: 6px 9px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .workforce-app #mainContent { scroll-behavior: auto; } }
+
+/* Supervisor page actions and modal scroll independently of the workspace. */
+.site-supervisor-app .supervisor-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.site-supervisor-app #content .card > .overflow-x-auto { scrollbar-width: thin; }
+.site-supervisor-app #content th { position: sticky; top: 0; background: var(--panel); }
+.site-supervisor-app #content td { line-height: 1.6; }
+.site-supervisor-app dialog.supervisor-dialog { width: min(680px, calc(100vw - 24px)); max-width: 680px; max-height: calc(100dvh - 32px); overflow: hidden; margin: auto; }
+.site-supervisor-app dialog.supervisor-dialog[open] { display: flex; flex-direction: column; }
+.site-supervisor-app dialog.supervisor-dialog > div:first-child { flex: none; }
+.site-supervisor-app dialog .attendance-form { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 0; }
+.site-supervisor-app .attendance-fields { padding: 20px 22px; overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.site-supervisor-app .attendance-fields label { min-width: 0; }
+.site-supervisor-app .attendance-footer { flex: none; display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--line); padding: 14px 22px; background: var(--panel); }
+.site-supervisor-app #closeAttendance { min-width: 36px; min-height: 36px; border-radius: 3px; }
+.site-supervisor-app #attendanceError:empty { display: none; }
+.site-supervisor-app #attendanceError:not(:empty) { padding: 10px 12px; border: 1px solid #dfb3aa; background: #f8eae5; border-radius: 3px; }
+@media (max-width: 639px) {
+  .site-supervisor-app .attendance-fields { padding: 16px; }
+  .site-supervisor-app .attendance-footer { padding: 12px 16px; }
+  .site-supervisor-app #attendanceDialog { max-height: calc(100dvh - 16px); }
+  .site-supervisor-app .attendance-footer .button { min-height: 42px; }
+}
+
+/* HR notification controls remain visible on desktop and mobile. */
+.workforce-app.hr-manager-app .workspace-header { display: flex; min-height: 56px; flex-shrink: 0; }
+.hr-manager-app .workspace-frame { min-width: 0; max-width: 100%; }
+.hr-manager-app .workspace-header > div { min-width: 0; }
+.hr-manager-app #notificationButton { flex-shrink: 0; }
+.hr-manager-app #notificationAlert { position: fixed; z-index: 60; top: 76px; right: 20px; width: min(360px, calc(100vw - 40px)); border: 1px solid var(--line, #dce5ef); border-left: 4px solid #F97316; border-radius: 12px; background: white; color: #0B3768; box-shadow: 0 12px 36px #08274730; padding: 0 16px 16px; }
+.hr-manager-app #notificationAlert .notification-heading { padding: 12px 0; }
+.hr-manager-app #notificationAlertText { margin: 12px 0; line-height: 1.5; }
+@media (max-width: 480px) { .hr-manager-app .workspace-header .badge { display: none; } }
+/* Forms remain readable and their actions stay reachable at every screen size. */
+.hr-manager-app #modal{width:min(760px,calc(100vw - 24px));max-width:760px;max-height:calc(100dvh - 32px);overflow:hidden;border-radius:12px}
+.hr-manager-app #modal[open]{display:flex;flex-direction:column}
+.hr-manager-app #modal>div:first-child{flex:none;padding:18px 24px}
+.hr-manager-app #modal #form{min-height:0;overflow:auto;padding:0}
+.hr-manager-app #fields{padding:24px;gap:20px}
+.hr-manager-app #fields>label,.hr-manager-app #fields>div{min-width:0}
+.hr-manager-app #form>div:last-child{position:sticky;bottom:0;padding:16px 24px;margin:0;border-top:1px solid var(--line);background:var(--panel);z-index:2}
+.hr-manager-app #formError:not(:empty){margin:0 24px 16px;padding:12px;border-radius:8px;background:#f8eae5;color:#8b2e20}
+.hr-manager-app #formError:empty{display:none}
+.hr-manager-app #close{min-width:36px;min-height:36px;border-radius:6px}
+.hr-manager-app #fields .field{background:white;border-radius:6px;min-height:42px}
+.hr-manager-app .dt-picker,.site-supervisor-app .dt-picker{border-radius:7px;background:white}
+.hr-manager-app #filters{gap:12px;align-items:end}
+.hr-manager-app #filters>label{flex:1 1 180px;min-width:0}
+.hr-manager-app #filters>button{min-height:42px}
+.hr-manager-app .workspace-header #menu{display:none}
+@media(max-width:1023px){.hr-manager-app .workspace-header #menu{display:inline-flex}}
+@media(max-width:639px){.hr-manager-app #fields{grid-template-columns:minmax(0,1fr);padding:18px;gap:18px}.hr-manager-app #modal>div:first-child{padding:16px 18px}.hr-manager-app #form>div:last-child{padding:12px 18px}.hr-manager-app #form>div:last-child button{min-height:42px}.hr-manager-app #filters>label{flex-basis:100%}}

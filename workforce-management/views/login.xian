@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#213644">
+  <title>BUILDORA | Sign in</title>
+  <link rel="icon" type="image/svg+xml" href="/images/buildora-mark.svg">
+  <link rel="stylesheet" href="/css/login.css">
+  <script src="/js/login.js" defer></script>
+</head>
+<body>
+  <main class="login-layout">
+    <section class="intro" aria-labelledby="intro-title">
+      <a class="brand" href="/login" aria-label="BUILDORA login">
+        <span class="brand-logo"><img src="/images/buildora-mark.svg" alt="" width="60" height="60"></span>
+        <span>BUILDORA<small>WORKFORCE MANAGEMENT</small></span>
+      </a>
+      <div class="intro-content">
+        <p class="eyebrow"><span></span> BUILT FOR YOUR TEAM</p>
+        <h1 id="intro-title">Great work starts<br>with your people.</h1>
+        <p class="intro-description">Keep your workforce connected, your schedules organized, and every project moving forward.</p>
+        <div class="capabilities" aria-label="Workforce tools">
+          <div><span aria-hidden="true">01</span><p>People &amp; teams<small>Your workforce, in one place.</small></p></div>
+          <div><span aria-hidden="true">02</span><p>Attendance &amp; schedules<small>Keep every workday on track.</small></p></div>
+          <div><span aria-hidden="true">03</span><p>Project assignments<small>The right people for every job.</small></p></div>
+        </div>
+      </div>
+      <p class="intro-footer">One team. A stronger foundation.</p>
+    </section>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="form-wrap">
+        <div class="mobile-brand"><span class="brand-logo"><img src="/images/buildora-mark.svg" alt="" width="60" height="60"></span><span>BUILDORA<small>WORKFORCE MANAGEMENT</small></span></div>
+        <p class="form-eyebrow">YOUR WORKSPACE AWAITS</p>
+        <h2 id="login-title">Welcome back.</h2>
+        <p class="form-description">Sign in to your workforce dashboard.</p>
+
+        {{#if signedOut}}
+          <div class="alert alert-success" role="status" tabindex="-1" data-login-success>You have signed out successfully. See you next time!</div>
+        {{/if}}
+        {{#if errorMessage}}
+          <div class="alert" role="alert" tabindex="-1" data-login-error>{{errorMessage}}</div>
+        {{/if}}
+        {{#each error_msg}}
+          <div class="alert" role="alert" tabindex="-1" data-login-error>{{this}}</div>
+        {{/each}}
+
+        <form method="POST" action="/login" id="loginForm" autocomplete="on">
+          <input type="hidden" name="_csrf" value="{{csrfToken}}">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" type="email" name="email" value="{{email}}" required autocomplete="username" inputmode="email" placeholder="you@company.com" autocapitalize="none" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" type="password" name="password" required autocomplete="current-password" placeholder="Enter your password" aria-describedby="capsLockHint">
+              <button id="togglePassword" type="button" aria-controls="password" aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+            <p id="capsLockHint" class="caps-hint" role="status" hidden>Caps Lock is on.</p>
+          </div>
+          <button id="loginSubmit" class="submit" type="submit">
+            <span id="loginSubmitText">Sign in</span>
+            <svg id="loginArrow" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="loginSpinner" class="spinner" aria-hidden="true" hidden></span>
+          </button>
+          <p id="loginStatus" class="sr-only" role="status" aria-live="polite"></p>
+        </form>
+        <div class="help">
+          <p>Need help signing in?</p>
+          <p>Contact your system administrator for account access or password assistance.</p>
+        </div>
+        <p class="access-note"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><rect x="6" y="10" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.6"/></svg>Authorized personnel only</p>
+      </div>
+      <footer>BUILDORA &middot; Workforce Management System</footer>
+    </section>
+  </main>
+</body>
+</html>

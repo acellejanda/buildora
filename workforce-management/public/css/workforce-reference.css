@@ -1,0 +1,259 @@
+/* Shared presentation based on the supplied BUILDORA workspace reference. */
+.workforce-app {
+  --bg: #e8e6e1;
+  --panel: #f6f5f2;
+  --ink: #1c252c;
+  --mute: #5d6870;
+  --line: #cfccc4;
+  --steel: #26333d;
+  --hi: #f2b705;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 14px/1.5 "Segoe UI", Arial, sans-serif;
+}
+.workforce-app #sidebar { width: 220px; background: var(--steel); color: #e9e7e1; box-shadow: none; }
+.workforce-app .workspace-frame, .workforce-app .admin-frame { margin-left: 220px; }
+.workforce-app .sidebar-brand, .workforce-app #sidebar .brand, .workforce-app .admin-brand { padding: 20px 18px; border: 0; gap: 11px; }
+.workforce-app #sidebar .brand-name, .workforce-app .admin-brand { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-size: 25px; font-weight: 800; letter-spacing: -.4px; }
+.workforce-app #sidebar .brand-logo, .workforce-app #sidebar .logo, .workforce-app .admin-brand img { width: 18px; height: 34px; border-radius: 0; flex-shrink: 0; background: transparent; }
+.workforce-app #sidebar .brand-logo img, .workforce-app #sidebar .logo img { display: block; width: 100%; height: 100%; background: transparent; border: 0; border-radius: 0; object-fit: contain; }
+.workforce-app .sidebar-tagline, .workforce-app .tagline, .workforce-app .admin-brand small { display: none; }
+.workforce-app #sidebar .sidebar-nav, .workforce-app #sidebar #navigation { padding: 0 15px; }
+.workforce-app #sidebar .sidebar-nav #navigation { padding: 0; }
+.workforce-app #sidebar .nav, .workforce-app #sidebar .nav-item, .workforce-app.admin-app #navigation button {
+  display: flex; width: 100%; align-items: center; text-align: left;
+  min-height: 40px; margin: 0; padding: 9px 12px;
+  border: 0; border-left: 4px solid transparent; border-radius: 4px;
+  background: transparent; color: #bcc1c4; font-size: 14px; font-weight: 600; line-height: 1.5;
+}
+.workforce-app #sidebar .nav > span:first-child, .workforce-app #sidebar .nav-item > svg { display: none; }
+.workforce-app #sidebar .nav:hover, .workforce-app #sidebar .nav-item:hover { background: #ffffff0b; color: white; }
+.workforce-app #sidebar .nav[aria-current=page], .workforce-app #sidebar .nav-item[aria-current=page] { border-left-color: var(--hi); background: #ffffff14; color: #f6f5f2; box-shadow: none; }
+.workforce-app .sidebar-account, .workforce-app #sidebar .account, .workforce-app .admin-account { padding: 16px 18px; border-color: #ffffff14; }
+.workforce-app #sidebar .signout-button { border-radius: 3px; box-shadow: none; }
+.workforce-app .workspace-header, .workforce-app .admin-topbar { background: var(--bg); border-bottom: 0; min-height: 44px; padding: 6px 24px; }
+.workforce-app #mainContent { width: 100%; max-width: none; padding: 16px 24px 28px; }
+.workforce-app #pageTitle { font-family: "Bahnschrift", "Arial Narrow", "Segoe UI", sans-serif; font-size: 29px; line-height: 1.2; font-weight: 800; letter-spacing: -1px; }
+.workforce-app #description, .workforce-app #pageDescription { font-size: 14px; color: var(--mute); line-height: 1.5; margin-top: 6px; }
+.workforce-app.admin-app #mainContent > .admin-page-heading > div:first-child > p:first-child { display: none; }
+.workforce-app #mainContent > div:first-child { margin-bottom: 18px; }
+.workforce-app .card, .workforce-app .admin-stat { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; box-shadow: none; }
+.workforce-app .card h2, .workforce-app .admin-panel-title h2 { font-size: 17px; font-weight: 700; }
+.workforce-app .stat-card, .workforce-app #stats .stat-card, .workforce-app #content article.card.border-t-2, .workforce-app .admin-stat { border-top: 3px solid var(--steel); border-radius: 3px; padding: 14px; }
+.workforce-app #stats .stat-card:nth-child(2) { border-top-color: var(--steel); }
+.workforce-app #stats .stat-card:nth-child(3) { border-top-color: var(--bad); }
+.workforce-app #stats .stat-card:nth-child(4) { border-top-color: var(--steel); }
+.workforce-app #stats .stat-card p:nth-child(2), .workforce-app .admin-stat strong { font-family: "Bahnschrift", "Arial Narrow", sans-serif; font-size: 27px; color: var(--ink); }
+.workforce-app .admin-stat span { font-size: 15px; }
+.workforce-app .btn, .workforce-app .button { min-height: 32px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); color: var(--ink); font-size: 12px; font-weight: 600; box-shadow: none; }
+.workforce-app .btn:not(.primary), .workforce-app .button:not(.primary) { background: var(--panel); }
+.workforce-app .btn:hover, .workforce-app .button:hover { background: #eae8e2; border-color: #aaa79f; }
+.workforce-app .btn.primary, .workforce-app .button.primary { background: var(--hi); border-color: var(--hi); color: var(--ink); }
+.workforce-app .field { min-height: 34px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 3px; background: #eae8e2; color: var(--ink); font-size: 14px; }
+.workforce-app input[type=time].field { background: var(--panel); }
+.workforce-app label { color: var(--mute); font-size: 12px; }
+.workforce-app .badge, .workforce-app .pill { padding: 1px 8px; border-radius: 20px; background: transparent; border-color: #9ca3a8; color: var(--mute); font-size: 12px; line-height: 1.6; }
+.workforce-app .badge.good, .workforce-app .pill.good { background: transparent; border-color: #2f7d4f; color: #2f7d4f; }
+.workforce-app .badge.warn, .workforce-app .pill.warn { background: transparent; border-color: #b47a15; color: #a56816; }
+.workforce-app .badge.bad, .workforce-app .pill.bad { background: transparent; border-color: #b3341f; color: #b3341f; }
+.workforce-app table { border-collapse: collapse; font-size: 13px; }
+.workforce-app th, .workforce-app #content th { background: var(--panel); color: var(--mute); border-bottom: 2px solid var(--line); font-size: 13px; font-weight: 600; padding: 8px 10px; text-transform: none; letter-spacing: 0; }
+.workforce-app td { padding: 8px 10px; font-size: 13px; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.workforce-app tbody tr:hover { background: #e8e6e155; }
+.workforce-app td:last-child .btn, .workforce-app .admin-table .button { font-size: 12px; min-height: 30px; padding: 4px 9px; }
+.workforce-app .worker-row-actions {
+  display: grid;
+  grid-template-columns: 52px 48px 128px 100px;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+}
+.workforce-app .worker-row-actions > * {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+.workforce-app .worker-row-actions > .badge { padding: 3px 8px; }
+.workforce-app #table, .workforce-app #recent { padding: 2px 14px 12px; }
+.workforce-app #filters, .workforce-app .admin-search, .workforce-app .table-scroll-hint { background: #eeece6; border-color: var(--line); }
+.workforce-app #filters, .workforce-app .admin-search { padding: 12px 14px; gap: 10px; }
+.workforce-app.hr-manager-app #filters { align-items: flex-end; gap: 10px; }
+.workforce-app.hr-manager-app #filters > label:not(.hidden):not([hidden]) {
+  display: flex; flex-direction: column; gap: 5px;
+  flex: 1 1 180px; min-width: 0; line-height: 1.4;
+}
+.workforce-app.hr-manager-app #filters > label > .field,
+.workforce-app.hr-manager-app #filters > label > .dt-picker {
+  width: 100%; height: 36px; min-height: 36px; margin: 0;
+}
+.workforce-app.hr-manager-app #filters .dt-picker { padding: 2px 5px; gap: 5px; }
+.workforce-app.hr-manager-app #filters .dt-picker .field {
+  height: 28px; min-height: 28px; padding: 3px 5px; margin: 0;
+}
+.workforce-app.hr-manager-app #filters .dt-calendar,
+.workforce-app.hr-manager-app #filters .dt-shortcut { min-height: 28px; height: 28px; padding: 4px 7px; }
+.workforce-app.hr-manager-app #filters > button { height: 36px; min-height: 36px; margin: 0; flex: 0 0 auto; }
+@media (max-width: 639px) {
+  .workforce-app.hr-manager-app #filters > label:not(.hidden):not([hidden]) { flex-basis: 100%; }
+  .workforce-app.hr-manager-app #filters > button { flex: 1 1 0; height: 40px; min-height: 40px; }
+  .workforce-app.hr-manager-app #filters > label > .field,
+  .workforce-app.hr-manager-app #filters > label > .dt-picker { height: 40px; min-height: 40px; }
+}
+.workforce-app #mainContent.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 16px; }
+.workforce-app .admin-panel-title, .workforce-app .card > div.border-b { border-color: var(--line); }
+.workforce-app #operations > article { background: #eeece6; border-radius: 3px; box-shadow: none; }
+.workforce-app .workspace-card { background: var(--panel); border-color: var(--line); }
+.workforce-app .workspace-card h2 { color: var(--ink); }
+.workforce-app .workspace-card p, .workforce-app .workspace-card p:first-child { color: var(--mute); }
+.workforce-app .workspace-card .btn:not(.primary) { background: var(--panel); color: var(--ink); border-color: var(--line); }
+.workforce-app dialog, .workforce-app #signoutDialog, .workforce-app dialog.app-confirm-dialog { border-radius: 4px; background: var(--panel); }
+.workforce-app .admin-dialog-footer, .workforce-app .attendance-footer { background: var(--panel); }
+.workforce-app .dt-picker { background: #eae8e2; border-color: var(--line); border-radius: 3px; }
+.workforce-app .dt-picker .field { background: transparent; border: 0; }
+.workforce-app :is(#reportFilter, .report-filter) {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  gap: 12px; padding: 14px; background: #eeece6;
+}
+.workforce-app :is(#reportFilter, .report-filter) > label {
+  display: flex; flex-direction: column; gap: 5px;
+  flex: 1 1 220px; min-width: 0; max-width: none; line-height: 1.4;
+}
+.workforce-app :is(#reportFilter, .report-filter) > label > .dt-picker,
+.workforce-app :is(#reportFilter, .report-filter) > label > .field {
+  width: 100%; height: 36px; min-height: 36px; margin: 0;
+}
+.workforce-app :is(#reportFilter, .report-filter) .dt-picker { padding: 2px 5px; gap: 5px; }
+.workforce-app :is(#reportFilter, .report-filter) .dt-picker .field {
+  height: 28px; min-height: 28px; margin: 0; padding: 3px 5px;
+}
+.workforce-app :is(#reportFilter, .report-filter) .dt-calendar,
+.workforce-app :is(#reportFilter, .report-filter) .dt-shortcut {
+  height: 28px; min-height: 28px; padding: 4px 7px;
+}
+.workforce-app :is(#reportFilter, .report-filter) > button {
+  flex: 0 0 auto; height: 36px; min-height: 36px; margin: 0; white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .workforce-app :is(#reportFilter, .report-filter) > label { flex-basis: calc(50% - 12px); }
+  .workforce-app :is(#reportFilter, .report-filter) > button { flex: 1 1 0; }
+}
+@media (max-width: 639px) {
+  .workforce-app :is(#reportFilter, .report-filter) > label { flex-basis: 100%; }
+  .workforce-app :is(#reportFilter, .report-filter) > button,
+  .workforce-app :is(#reportFilter, .report-filter) > label > .dt-picker,
+  .workforce-app :is(#reportFilter, .report-filter) > label > .field { height: 40px; min-height: 40px; }
+}
+/* Compact forms across HR, administration, and worker workspaces. */
+.workforce-app :is(.workforce-filter, .admin-search) {
+  display: flex; flex-wrap: wrap; align-items: flex-end;
+  padding: 12px 14px; gap: 10px;
+  background: #eeece6; border-color: var(--line);
+}
+.workforce-app :is(.workforce-filter, .admin-search) > label {
+  display: flex; flex-direction: column; gap: 5px;
+  flex: 1 1 180px; min-width: 0; max-width: none;
+  font-size: 12px; line-height: 1.4;
+}
+.workforce-app :is(.workforce-filter, .admin-search) > label > .field,
+.workforce-app :is(.workforce-filter, .admin-search) > label > .dt-picker {
+  width: 100%; max-width: none; height: 36px; min-height: 36px; margin: 0;
+}
+.workforce-app .workforce-filter .dt-picker { padding: 2px 5px; gap: 5px; }
+.workforce-app .workforce-filter .dt-picker .field {
+  height: 28px; min-height: 28px; margin: 0; padding: 3px 5px;
+}
+.workforce-app .workforce-filter .dt-calendar,
+.workforce-app .workforce-filter .dt-shortcut { height: 28px; min-height: 28px; padding: 4px 7px; }
+.workforce-app :is(.workforce-filter, .admin-search) > button {
+  flex: 0 0 auto; height: 36px; min-height: 36px; margin: 0; white-space: nowrap;
+}
+.workforce-app #scopeBar { padding: 12px 14px; gap: 14px; }
+.workforce-app #scopeBar > label { display: flex; flex-direction: column; gap: 5px; }
+.workforce-app #scopeBar .field { height: 36px; min-height: 36px; margin: 0; }
+@media (max-width: 900px) {
+  .workforce-app :is(.workforce-filter, .admin-search) > label { flex-basis: calc(50% - 10px); }
+}
+@media (max-width: 639px) {
+  .workforce-app :is(.workforce-filter, .admin-search) > label { flex-basis: 100%; }
+  .workforce-app :is(.workforce-filter, .admin-search) > button { flex: 1 1 0; height: 40px; min-height: 40px; }
+  .workforce-app :is(.workforce-filter, .admin-search) > label > .field,
+  .workforce-app :is(.workforce-filter, .admin-search) > label > .dt-picker { height: 40px; min-height: 40px; }
+}
+.workforce-app.hr-manager-app #modal,
+.workforce-app.admin-app #adminDialog,
+.workforce-app.site-supervisor-app dialog.supervisor-dialog {
+  width: min(620px, calc(100vw - 24px));
+  max-width: 620px;
+  max-height: calc(100dvh - 24px);
+  border-radius: 5px;
+}
+.workforce-app dialog > div:first-child,
+.workforce-app.hr-manager-app #modal > div:first-child,
+.workforce-app #signoutDialog .signout-dialog-header,
+.workforce-app .app-confirm-dialog .app-confirm-heading { padding: 12px 16px; }
+.workforce-app dialog h2, .workforce-app #signoutDialog h2,
+.workforce-app .app-confirm-heading h2 { font-size: 18px; line-height: 1.3; }
+.workforce-app.hr-manager-app #close,
+.workforce-app .admin-dialog-header button,
+.workforce-app.site-supervisor-app #closeAttendance {
+  min-width: 30px; min-height: 30px; border-radius: 3px; font-size: 22px;
+}
+.workforce-app.hr-manager-app #fields,
+.workforce-app .admin-form-fields,
+.workforce-app.site-supervisor-app .attendance-fields { padding: 16px; gap: 12px 16px; }
+.workforce-app dialog label { font-size: 12px; line-height: 1.4; }
+.workforce-app dialog .field,
+.workforce-app.hr-manager-app #fields .field {
+  min-height: 34px; padding: 5px 8px; margin-top: 4px;
+  border-radius: 3px; font-size: 13px; line-height: 1.4;
+}
+.workforce-app dialog textarea.field,
+.workforce-app.hr-manager-app #fields textarea.field { min-height: 60px; height: 60px; }
+.workforce-app dialog .dt-picker { min-height: 34px; margin-top: 4px; padding: 2px 5px; gap: 5px; }
+.workforce-app dialog .dt-picker .field,
+.workforce-app.hr-manager-app #fields .dt-picker .field { min-height: 28px; padding: 3px 4px; margin: 0; }
+.workforce-app dialog .dt-calendar { min-width: 28px; min-height: 28px; padding: 4px; }
+.workforce-app dialog .dt-shortcut { min-height: 28px; padding: 4px 7px; font-size: 11px; }
+.workforce-app.hr-manager-app #form > div:last-child,
+.workforce-app .admin-dialog-footer,
+.workforce-app.site-supervisor-app .attendance-footer { padding: 10px 16px; gap: 8px; }
+.workforce-app dialog .btn, .workforce-app dialog .button { min-height: 32px; padding: 5px 11px; font-size: 12px; }
+.workforce-app dialog .dt-form-guide { padding: 9px 10px; font-size: 11px; }
+.workforce-app dialog .dt-duration { margin-top: 6px; }
+.workforce-app dialog .password-control { margin-top: 4px; }
+.workforce-app dialog .password-control input.field { margin-top: 0; padding-right: 64px; }
+.workforce-app dialog .password-toggle { min-height: 26px; padding: 3px 7px; font-size: 11px; }
+.workforce-app .signout-dialog-body, .workforce-app .app-confirm-description { padding: 16px; font-size: 13px; }
+.workforce-app .signout-dialog-actions, .workforce-app .app-confirm-actions { padding: 0 16px 16px; }
+@media (min-width: 1024px) {
+  .workforce-app.worker-app .workspace-header { display: none; }
+  .workforce-app.worker-app #mainContent { padding-top: 34px; }
+}
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .workforce-app #sidebar { width: 220px; }
+  .workforce-app .workspace-frame, .workforce-app .admin-frame { margin-left: 220px; }
+  .workforce-app #sidebar .brand-name, .workforce-app .admin-brand { font-size: 26px; }
+  .workforce-app #mainContent { padding: 20px 28px 40px; }
+}
+@media (max-width: 1023px) {
+  .workforce-app .workspace-frame, .workforce-app .admin-frame { margin-left: 0; }
+  .workforce-app .workspace-header, .workforce-app .admin-topbar { min-height: 56px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+  .workforce-app #mainContent { padding: 24px 20px 36px; }
+  .workforce-app #pageTitle { font-size: 29px; }
+}
+@media (max-width: 639px) {
+  .workforce-app #mainContent { padding: 20px 14px 28px; }
+  .workforce-app #pageTitle { font-size: 26px; }
+  .workforce-app .field { font-size: 16px; }
+  .workforce-app dialog .field, .workforce-app.hr-manager-app #fields .field { font-size: 16px; min-height: 38px; }
+  .workforce-app dialog .btn, .workforce-app dialog .button { min-height: 40px; }
+  .workforce-app #description, .workforce-app #pageDescription { font-size: 15px; }
+  .workforce-app .btn, .workforce-app .button { min-height: 42px; }
+  .workforce-app #table, .workforce-app #recent { padding: 0 10px 12px; }
+  .workforce-app th, .workforce-app td { font-size: 14px; padding: 10px; }
+}
+@media (max-height: 600px) {
+  .workforce-app .sidebar-brand, .workforce-app #sidebar .brand, .workforce-app .admin-brand { padding: 12px 20px; }
+  .workforce-app #sidebar .nav, .workforce-app #sidebar .nav-item, .workforce-app.admin-app #navigation button { min-height: 38px; padding: 7px 12px; font-size: 14px; }
+}

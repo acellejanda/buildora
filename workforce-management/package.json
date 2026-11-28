@@ -1,0 +1,41 @@
+{
+  "name": "buildora-workforce",
+  "version": "1.0.0",
+  "description": "XianFire Framework project",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "xian": "./bin/xian.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "xian": "nodemon index.js",
+    "migrate": "node migrate.js",
+    "create:model": "node bin/xian.js create:model",
+    "create:controller": "node bin/xian.js create:controller",
+    "create:add-middleware": "node bin/xian.js create:add-middleware",
+    "create:upload-middleware": "node bin/xian.js create:upload-middleware",
+    "route:list": "node bin/xian.js route:list",
+    "route:cache": "node bin/xian.js route:cache",
+    "seed:workforce": "node bin/xian.js seed:workforce",
+    "admin:setup": "node bin/xian.js admin:setup",
+    "check": "node bin/xian.js check"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "bcryptjs": "^3.0.3",
+    "connect-flash": "^0.1.1",
+    "dotenv": "^18.0.10",
+    "express": "^4.19.2",
+    "express-session": "^1.19.0",
+    "hbs": "^4.2.0",
+    "inquirer": "^9.2.15",
+    "multer": "^2.0.2",
+    "mysql2": "^3.9.2",
+    "sequelize": "^6.37.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
