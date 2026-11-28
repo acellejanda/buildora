@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082747">
+  <title>Site Supervisor | BUILDORA</title>
+  <link rel="icon" type="image/svg+xml" href="/images/buildora-mark.svg">
+  <link rel="stylesheet" href="/css/workforce-utilities.css">
+  <style>
+    :root { color-scheme: light; --navy: #0B3768; --deep: #082747; --yellow: #FBBF24; --page: #F3F6FA; --line: #dce5ef; }
+    body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    button, input, select, textarea { font: inherit; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button:focus-visible, a:focus-visible, main:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border: 1px solid #c4d3e3; border-radius: .6rem; padding: .5rem .8rem; color: var(--navy); background: white; font-size: .75rem; font-weight: 600; }
+    .button:hover { background: var(--page); border-color: #4778A8; }
+    .button.primary { background: var(--yellow); border-color: var(--yellow); color: var(--deep); }
+    .button.primary:hover { background: #fcd34d; }
+    dialog::backdrop { background: #082747b3; }
+    .card { background: white; border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; }
+    .nav-item { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .55rem .75rem; border-radius: .5rem; color: #d6e3f1; font-size: .75rem; line-height: 1.25rem; text-align: left; }
+    .nav-item:hover { background: #4778a826; color: white; }
+    .nav-item[aria-current=page] { background: var(--navy); color: white; box-shadow: inset 3px 0 var(--yellow); font-weight: 700; }
+    .nav-item[aria-current=page] svg { color: var(--yellow); }
+    .logo { width: 42px; height: 42px; border-radius: 0; background: transparent; overflow: hidden; flex-shrink: 0; }
+    .logo img { width: 100%; height: 100%; object-fit: contain;  }
+    .field { width: 100%; margin-top: .35rem; border: 1px solid #c4d3e3; border-radius: .6rem; padding: .55rem .7rem; background: white; color: var(--deep); font-size: .8125rem; }
+    .field:focus { outline: 2px solid #4778A8; outline-offset: 1px; }
+    th, td { padding: .8rem 1rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--page); color: #4778A8; font-size: .65rem; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+    td { color: var(--navy); font-size: .8125rem; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f8fafc; }
+    .pill { display: inline-block; padding: .25rem .55rem; border-radius: 2rem; background: #eff4fa; color: var(--navy); font-size: .6875rem; font-weight: 600; white-space: nowrap; }
+    .pill.good { background: #f0fdf4; color: #166534; }
+    .pill.warn { background: #fffbeb; color: #92400e; }
+    .pill.bad { background: #fef2f2; color: #991b1b; }
+    @media (max-height: 560px) {
+      #sidebar .brand { padding-top: .625rem; padding-bottom: .625rem; }
+      #sidebar .logo { width: 32px; height: 32px; }
+      #sidebar .tagline, #sidebar .nav-caption { display: none; }
+      #sidebar .sidebar-nav { padding-top: .5rem; padding-bottom: .5rem; }
+      #sidebar .nav-item { padding-top: .375rem; padding-bottom: .375rem; }
+      #sidebar .account { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .625rem .75rem; }
+      #sidebar .avatar { display: none; }
+      #sidebar .signout { margin-top: 0; flex-shrink: 0; }
+    }
+    @media (max-height: 480px) {
+      #navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem; }
+      #navigation .nav-item { margin: 0; padding: .375rem .5rem; gap: .375rem; font-size: .6875rem; line-height: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { #sidebar { transition: none; } }
+  </style>
+<link rel="stylesheet" href="/css/date-time.css">
+<link rel="stylesheet" href="/css/workforce-theme.css">
+<link rel="stylesheet" href="/css/role-notifications.css"><script type="module" src="/js/role-notifications.js"></script><link rel="stylesheet" href="/css/workspace-polish.css"><script type="module" src="/js/workspace-experience.js"></script><link rel="stylesheet" href="/css/workforce-reference.css?v=7"></head>
+<body data-notification-endpoint="/workforce/api/supervisor/notifications" data-notification-host=".workspace-header > div:last-child" class="workforce-app site-supervisor-app h-dvh overflow-hidden bg-[#F3F6FA] text-[#0B3768] text-[13px]">
+  <input id="csrf" type="hidden" value="{{csrfToken}}">
+  <a href="#mainContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:p-3">Skip to main content</a>
+  <div id="overlay" class="hidden fixed inset-0 z-30 bg-[#082747]/50 lg:hidden"></div>
+  <aside id="sidebar" aria-label="Site supervisor workspace" class="fixed inset-y-0 left-0 z-40 w-56 h-dvh overflow-hidden bg-[#082747] text-white flex flex-col -translate-x-full lg:translate-x-0 transition-transform">
+    <div class="brand shrink-0 px-5 py-4 border-b border-white/10">
+      <div class="flex items-center gap-2.5"><span class="logo"><img src="/images/buildora-mark.svg" alt="BUILDORA logo" width="42" height="42"></span><span class="brand-name text-lg font-black tracking-tight">BUILDORA</span></div>
+      <p class="tagline text-[9px] tracking-[.14em] text-slate-400 mt-2">WORKFORCE MANAGEMENT</p>
+    </div>
+    <nav class="sidebar-nav flex-1 min-h-0 overflow-hidden px-3 py-3" aria-label="Site navigation"><p class="nav-caption text-[9px] text-slate-400 tracking-widest px-3 mb-2">SITE OPERATIONS</p><div id="navigation" class="space-y-1"></div></nav>
+    <div class="account shrink-0 px-4 py-3 border-t border-white/10">
+      <div class="flex items-center gap-2.5 min-w-0"><span class="avatar rounded-lg p-2 bg-white/10 text-[#FBBF24] text-xs font-bold">SS</span><div class="min-w-0"><p class="text-xs font-semibold truncate">{{name}}</p><p class="text-[10px] text-slate-400 mt-0.5">Site Supervisor</p></div></div>
+      <form action="/logout" method="POST" class="signout mt-3"><input type="hidden" name="_csrf" value="{{csrfToken}}"><button class="text-xs font-medium text-slate-300 hover:text-[#FBBF24] py-1">Sign out &#8594;</button></form>
+    </div>
+  </aside>
+  <div class="workspace-frame lg:ml-56 h-dvh min-w-0 flex flex-col overflow-hidden">
+    <header class="workspace-header shrink-0 h-14 px-4 sm:px-6 border-b bg-white flex items-center justify-between gap-3">
+      <div class="flex min-w-0 items-center gap-3"><button id="menu" class="button lg:hidden" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"></button><div class="min-w-0"><p class="text-[9px] uppercase tracking-widest text-slate-500">Workforce / Site operations</p><p class="text-xs font-semibold mt-1 truncate">Welcome, {{name}}</p></div></div>
+      <div class="flex items-center gap-3"><span id="today" class="hidden sm:block text-xs text-slate-500"></span><span class="pill warn">Site Supervisor</span></div>
+    </header>
+    <main id="mainContent" tabindex="-1" class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 xl:p-6 space-y-5" aria-label="Site supervisor content">
+      <div class="flex flex-wrap justify-between items-end gap-3"><div><p class="text-[9px] font-bold tracking-[.18em] text-amber-700 uppercase">Your site, in one place</p><h1 id="pageTitle" tabindex="-1" class="text-xl sm:text-2xl font-bold tracking-tight mt-1">Site overview</h1><p id="pageDescription" class="text-xs sm:text-sm text-slate-500 mt-1"></p></div><div class="supervisor-page-actions"><span id="attendanceActions" hidden><button id="recordAttendance" type="button" class="button primary" hidden aria-haspopup="dialog" aria-controls="attendanceDialog">+ Record attendance</button></span><button id="refresh" type="button" class="button">Refresh</button></div></div>
+      <p id="error" role="alert" class="hidden bg-red-50 border border-red-100 text-red-800 rounded-xl p-4 text-sm"></p>
+      <section id="assignmentNotice" class="hidden card p-5 border-l-4 border-l-[#FBBF24]" aria-labelledby="assignmentNoticeTitle"><h2 id="assignmentNoticeTitle" class="font-bold">Your site assignments need to be linked</h2><p class="text-sm text-slate-600 mt-2 leading-relaxed">No active project is assigned to your supervisor account for today. Ask your project manager to add your project assignment. Site workers, attendance, schedules, and reports will be available when that relationship is in place.</p><p class="text-xs text-slate-500 mt-3">Use Refresh after your assignment is updated. No site records are displayed without an authorized project assignment.</p></section>
+      <section id="scopeBar" class="hidden card p-4 flex flex-col sm:flex-row sm:items-center gap-4"><label class="text-xs font-semibold sm:w-72 shrink-0">Project<select id="projectFilter" class="field"><option value="">All my projects</option></select></label><p id="scopeHint" class="text-xs text-slate-500 leading-relaxed">Project filters show your authorized projects and assigned crew.</p></section>
+      <div id="content" class="space-y-5" aria-live="polite" aria-busy="true"></div>
+      <footer class="text-[10px] text-slate-400 pt-1">BUILDORA Workforce Management System</footer>
+    </main>
+  </div>
+  <dialog id="attendanceDialog" class="supervisor-dialog" aria-labelledby="attendanceTitle" aria-describedby="attendanceHelp">
+    <div class="bg-[#082747] text-white p-5 flex justify-between items-center gap-3"><div><h2 id="attendanceTitle" class="font-bold text-lg">Record attendance</h2><p class="text-xs text-slate-300 mt-1">Assigned workers only &middot; HR verification required</p></div><button id="closeAttendance" type="button" aria-label="Close attendance form" class="text-2xl">&times;</button></div>
+    <form id="attendanceForm" class="attendance-form">
+      <div class="attendance-fields space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4"><label class="text-xs font-semibold">Attendance date *<input id="attendanceDay" name="attendance_date" type="date" class="field" required></label><label class="text-xs font-semibold">Status *<select id="attendanceStatus" name="attendance_status" class="field" required><option>Present</option><option>Absent</option><option>Late</option><option>Half Day</option><option>On Leave</option></select></label></div>
+      <div class="rounded-lg border bg-[#F3F6FA] p-3 space-y-3"><div class="flex gap-2 items-end"><label class="text-xs font-semibold flex-1">Find assigned worker<input id="workerSearch" type="search" class="field" placeholder="Name or worker code"></label><button type="button" id="findWorkers" class="button">Find</button></div><label class="text-xs font-semibold block">Worker *<select id="attendanceWorker" name="worker_id" class="field" required></select></label><p id="workerHint" class="text-xs text-slate-500" aria-live="polite"></p></div>
+      <div class="grid sm:grid-cols-2 gap-4"><label class="text-xs font-semibold">Time In<input id="timeIn" name="time_in" type="time" class="field"></label><label class="text-xs font-semibold">Time Out<input id="timeOut" name="time_out" type="time" class="field"></label></div><p id="attendanceHelp" class="text-xs text-slate-500">Select AM or PM. All times use Asia/Manila on the selected date. Present, Late, and Half Day require both times. Absent and On Leave have no work hours.</p>
+      <label class="text-xs font-semibold block">Remarks<textarea name="remarks" class="field" rows="3" maxlength="5000"></textarea></label>
+      <p id="attendanceError" class="text-sm text-red-800" role="alert"></p></div><div class="attendance-footer"><button id="cancelAttendance" type="button" class="button">Cancel</button><button id="saveAttendance" class="button primary" disabled>Submit attendance</button></div>
+    </form>
+  </dialog>
+  <dialog id="workerDialog" class="p-0 rounded-2xl shadow-2xl w-[calc(100%-2rem)] max-w-xl max-h-[90dvh]"><div class="bg-[#082747] text-white p-5 flex justify-between items-center"><h2 class="font-bold text-lg">Assigned worker</h2><button id="closeWorker" type="button" class="text-2xl" aria-label="Close worker details">&times;</button></div><div id="workerDetails" class="p-5 space-y-4"></div><div class="px-5 pb-5 flex justify-end"><button id="doneWorker" type="button" class="button">Done</button></div></dialog>
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#082747] text-white rounded-xl p-4 max-w-sm shadow-lg text-sm" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/site-supervisor.js"></script>
+<div id="sessionWelcome" data-account-name="{{name}}" hidden>{{welcomeMessage}}</div>
+</body>
+</html>

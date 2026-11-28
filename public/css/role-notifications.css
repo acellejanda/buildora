@@ -1,0 +1,9 @@
+.workforce-app.site-supervisor-app .workspace-header{display:flex;min-height:56px;flex-shrink:0}
+.role-notification-bell{position:relative;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:38px;height:38px;border:1px solid #c4d3e3;border-radius:8px;background:white;color:#0B3768;cursor:pointer}
+.role-notification-count{position:absolute;top:-5px;right:-6px;border-radius:12px;padding:1px 5px;background:#F97316;color:#082747;font-size:10px;font-weight:700}
+.role-notification-panel{position:fixed;inset:64px 16px auto auto;margin:0;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 84px);overflow:auto;border:1px solid #dce5ef;border-radius:12px;background:white;color:#0B3768;padding:0;box-shadow:0 16px 48px #08274730}
+.role-notification-heading,.role-notification-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid #dce5ef}
+.role-notification-list{display:grid;gap:8px;padding:12px}.role-notification-item{width:100%;text-align:left;padding:12px;border:1px solid #dce5ef;border-radius:8px;white-space:normal;line-height:1.5;background:#f3f6fa;color:#0B3768;cursor:pointer}
+.role-notification-panel button:focus-visible,.role-notification-bell:focus-visible{outline:3px solid #FBBF24;outline-offset:2px}
+.role-notification-alert{position:fixed;z-index:70;top:76px;right:20px;width:min(360px,calc(100vw - 40px));padding:16px;border:1px solid #dce5ef;border-left:4px solid #F97316;border-radius:12px;background:white;color:#0B3768;box-shadow:0 12px 36px #08274730}.role-notification-alert p{margin:12px 0;line-height:1.5}
+.role-notification-control{padding:6px 10px;border:1px solid #c4d3e3;border-radius:6px;background:white;color:#0B3768;cursor:pointer}.role-notification-control:disabled{opacity:.45;cursor:default}
