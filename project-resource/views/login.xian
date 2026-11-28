@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>BUILDORA | Login</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: #e9e7e2;
+      font-family: Inter, Arial, sans-serif;
+    }
+
+    input.invalid {
+      border-color: #b84335 !important;
+      box-shadow: 0 0 0 2px #b8433524;
+    }
+
+    .stripe {
+      background: repeating-linear-gradient(
+        135deg,
+        #efb600 0,
+        #efb600 8px,
+        transparent 8px,
+        transparent 13px
+      );
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-5 text-[#26343e]">
+
+  <main class="w-full max-w-5xl bg-[#f8f7f5] border border-[#d7d5cf] grid md:grid-cols-2">
+
+    <section class="bg-[#26343e] text-white p-10 flex flex-col justify-between min-h-[480px]">
+
+      <div class="flex items-center gap-3">
+        <span class="stripe block w-5 h-9"></span>
+
+        <h1 class="text-3xl font-extrabold">
+          BUILDORA
+        </h1>
+      </div>
+
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-[#efb600]">
+          Unified Construction Management
+        </p>
+
+        <h2 class="text-4xl font-extrabold mt-4">
+          Build smarter.
+          <br>
+          Manage together.
+        </h2>
+
+        <p class="text-sm text-slate-300 mt-5 leading-relaxed">
+          Project and Resource Management workspace
+          for Project Managers, Site Supervisors,
+          and Resource Managers.
+        </p>
+      </div>
+
+      <p class="text-xs text-slate-400">
+        Powered by XianFire Framework
+      </p>
+    </section>
+
+    <section class="p-10 flex flex-col justify-center">
+
+      <h2 class="text-2xl font-bold">
+        Sign in to your account
+      </h2>
+
+      <p class="text-sm text-slate-500 mt-2">
+        Enter your BUILDORA account credentials.
+      </p>
+
+      <div
+        id="message"
+        role="status"
+        class="hidden mt-5 border border-green-200 bg-green-50 p-3 text-green-800 text-sm"
+      ></div>
+
+      <div
+        id="error"
+        role="alert"
+        class="hidden mt-5 border border-red-200 bg-red-50 p-3 text-red-800 text-sm"
+      ></div>
+
+      <form
+        id="loginForm"
+        action="/auth/login"
+        method="POST"
+        class="mt-8 space-y-5"
+        novalidate
+      >
+
+        <label class="block">
+          <span class="block text-xs font-semibold mb-2">
+            Email Address
+          </span>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            autocomplete="username"
+            required
+            maxlength="255"
+            placeholder="name@example.com"
+            class="w-full bg-white border border-[#d7d5cf] rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#efb600]"
+          >
+        </label>
+
+        <label class="block">
+          <span class="block text-xs font-semibold mb-2">
+            Password
+          </span>
+
+          <input
+            id="password"
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            required
+            placeholder="Enter password"
+            class="w-full bg-white border border-[#d7d5cf] rounded-sm px-4 py-3 text-sm focus:outline-none focus:border-[#efb600]"
+          >
+        </label>
+
+        <button
+          id="loginButton"
+          type="submit"
+          class="w-full py-3 bg-[#efb600] text-[#26343e] text-sm font-bold rounded-sm hover:bg-[#dfa900]"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <p class="text-xs text-slate-500 mt-7">
+        Accounts are created by the BUILDORA administrator.
+      </p>
+
+      <a href="/" class="text-sm text-[#a77e00] mt-6">
+        Back to Home
+      </a>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const error = params.get("error");
+    const message = params.get("message");
+
+    const errorBox = document.getElementById("error");
+    const messageBox = document.getElementById("message");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+
+    const showError = (text, invalidFields = []) => {
+      errorBox.textContent = text;
+      errorBox.classList.remove("hidden");
+      messageBox.classList.add("hidden");
+      invalidFields.forEach(field =>
+        field.classList.add("invalid")
+      );
+    };
+
+    [emailInput, passwordInput].forEach(field => {
+      field.addEventListener("input", () =>
+        field.classList.remove("invalid")
+      );
+    });
+
+    if (message === "logout") {
+      messageBox.textContent =
+        "You have been logged out successfully.";
+      messageBox.classList.remove("hidden");
+    }
+
+    if (error === "required") {
+      showError(
+        "Email and password are required.",
+        [emailInput, passwordInput]
+      );
+    } else if (error === "email") {
+      showError(
+        "Enter a valid email address.",
+        [emailInput]
+      );
+    } else if (error === "invalid") {
+      showError("Incorrect email or password.");
+    } else if (error === "role") {
+      showError(
+        "Your account does not have the required BUILDORA role."
+      );
+    } else if (error) {
+      showError("Unable to sign in. Please try again.");
+    }
+
+    document
+      .getElementById("loginForm")
+      .addEventListener("submit", event => {
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+          event.preventDefault();
+          return showError(
+            "Email and password are required.",
+            [emailInput, passwordInput]
+          );
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          event.preventDefault();
+          return showError(
+            "Enter a valid email address.",
+            [emailInput]
+          );
+        }
+
+        const button =
+          document.getElementById("loginButton");
+
+        button.disabled = true;
+        button.textContent = "Signing In...";
+      });
+  </script>
+</body>
+</html>

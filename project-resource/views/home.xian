@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>BUILDORA | Project & Resource Management</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-[#e9e7e2] text-[#26343e] font-sans">
+
+  <header class="bg-[#26343e] text-white">
+
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-5">
+
+      <div class="flex items-center gap-3">
+        <div class="w-2 h-8 bg-[#efb600] -skew-x-12"></div>
+
+        <h1 class="text-2xl font-extrabold">
+          BUILDORA
+        </h1>
+      </div>
+
+      <a
+        href="/login"
+        class="bg-[#efb600] text-[#26343e] font-bold text-sm px-5 py-2 rounded-sm"
+      >
+        Log In
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 pt-20 pb-20">
+
+    <p class="text-sm font-bold uppercase tracking-widest text-[#a57d00]">
+      Standalone XianFire Module
+    </p>
+
+    <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight mt-5 max-w-3xl">
+      Project & Resource Management
+    </h2>
+
+    <p class="text-lg text-slate-600 mt-7 max-w-2xl">
+      Manage construction projects, supervisors,
+      tasks, milestones, materials, equipment,
+      resource requests, and approvals.
+    </p>
+
+    <a
+      href="/login"
+      class="inline-block mt-8 bg-[#efb600] px-7 py-3 font-bold rounded-sm"
+    >
+      Open Workspace
+    </a>
+
+    <section class="mt-20 grid md:grid-cols-3 gap-5">
+
+      <article class="bg-[#f8f7f5] border border-[#d7d5cf] p-7">
+        <h3 class="text-xl font-bold">
+          Project Manager
+        </h3>
+
+        <p class="text-sm text-slate-600 mt-3">
+          Manage projects, tasks, milestones,
+          budgets, reports, and approvals.
+        </p>
+      </article>
+
+      <article class="bg-[#f8f7f5] border border-[#d7d5cf] p-7">
+        <h3 class="text-xl font-bold">
+          Site Supervisor
+        </h3>
+
+        <p class="text-sm text-slate-600 mt-3">
+          Track assigned projects, update site tasks,
+          and request materials or equipment.
+        </p>
+      </article>
+
+      <article class="bg-[#f8f7f5] border border-[#d7d5cf] p-7">
+        <h3 class="text-xl font-bold">
+          Resource Manager
+        </h3>
+
+        <p class="text-sm text-slate-600 mt-3">
+          Manage inventory, equipment, suppliers,
+          fulfillment, allocations, and stock movements.
+        </p>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="bg-[#26343e] text-slate-300 text-center text-xs p-6">
+    BUILDORA — Powered by XianFire Framework
+  </footer>
+</body>
+</html>
