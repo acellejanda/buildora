@@ -103,6 +103,100 @@
 .session-message button{margin-left:auto;padding:0 5px;min-width:28px;font-size:20px;line-height:1.3}
 @media(max-width:639px){.signout-dialog-actions .button{flex:1}.session-message{right:16px;bottom:16px}}
 
+/* Shared role workspace finish: clear hierarchy, reliable contrast, and touch targets. */
+.workforce-app{--bg:#f3f6fa;--panel:#fff;--ink:#15334c;--mute:#5e7180;--line:#d8e2eb;--steel:#082747;--hi:#f5b900;--ok:#287548;--bad:#a83224;--warn:#8b650b;--navy:#0b3768;--deep:#082747;color:var(--ink)}
+.workforce-app .workspace-header,.workforce-app .admin-topbar{min-height:60px;background:#fff;border-color:var(--line);box-shadow:0 2px 8px #08274708}
+.workforce-app #mainContent{max-width:1680px;padding-top:28px;padding-bottom:42px}
+.workforce-app #mainContent>div:first-child>div:first-child>p:first-child{display:block;color:#687d8e;font-size:10px;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
+.workforce-app #pageTitle{color:#102f49;letter-spacing:-.045em}
+.workforce-app .card,.workforce-app .admin-stat{border-color:#dce5ed;border-radius:12px;box-shadow:0 3px 12px #102f4908}
+.workforce-app .card h2{color:#123653}
+.workforce-app .btn,.workforce-app .button{min-height:40px;border-radius:8px;font-size:12px}
+.workforce-app .field{min-height:42px;border-color:#c8d5e0;border-radius:8px;background:#fff}
+.workforce-app .field:focus{border-color:#376c91;outline:3px solid #376c9126;outline-offset:1px}
+.workforce-app .badge,.workforce-app .pill{border-radius:999px}
+.workforce-app #filters,.workforce-app .admin-search{background:#f7f9fb;border-color:var(--line);border-radius:0}
+.workforce-app table{border-collapse:separate;border-spacing:0}
+.workforce-app th{position:sticky;top:0;z-index:1;background:#f5f8fb;color:#52697b;font-size:11px;font-weight:700;letter-spacing:.035em}
+.workforce-app td{color:#29465e}
+.workforce-app tbody tr:hover{background:#f5f9fc}
+.workforce-app #error{border-radius:10px;box-shadow:0 2px 8px #a8322410}
+.workforce-app #sidebar{background:#082747}
+.workforce-app #sidebar .nav[aria-current=page],.workforce-app #sidebar .nav-item[aria-current=page]{background:#ffffff18;color:#fff}
+.workforce-app :is(.workspace-header,.admin-topbar) .badge,.workforce-app :is(.workspace-header,.admin-topbar) .pill{flex:none}
+
+/* Admin console shares the workforce palette and page rhythm. */
+.admin-app{background:var(--bg);color:var(--ink)}
+.admin-app #sidebar{background:#082747;color:#fff;box-shadow:8px 0 24px #08274712}
+.admin-app .admin-brand{padding:22px 20px;border-bottom:1px solid #ffffff16}
+.admin-app .admin-brand small{color:#b8c9d8}
+.admin-app #navigation .nav-item{min-height:44px;padding:10px 12px;border:0;border-left:3px solid transparent;border-radius:8px;color:#d2dfeb;background:transparent;font-weight:600}
+.admin-app #navigation .nav-item:hover{background:#ffffff12;color:#fff}
+.admin-app #navigation .nav-item[aria-current=page]{border-left-color:#f5b900;background:#ffffff1b;color:#fff}
+.admin-account{border-color:#ffffff20}
+.admin-account button{min-height:40px;padding:8px 12px;border:1px solid #ffffff44;border-radius:8px;color:#fff}
+.admin-account button:hover{background:#ffffff12;border-color:#f5b900;color:#ffe28a}
+.admin-frame{margin-left:230px}
+.admin-topbar{flex:none}
+.admin-app #mainContent{max-width:1680px;padding:28px 32px 40px}
+.admin-app #pageTitle{color:#102f49;letter-spacing:-.045em}
+.admin-eyebrow{color:#53728a;letter-spacing:.14em}
+.admin-stat{border-top:3px solid #0b3768;border-radius:12px;padding:18px 20px;box-shadow:0 3px 12px #102f4908}
+.admin-stat:nth-child(2){border-top-color:#287548}
+.admin-stat:nth-child(3){border-top-color:#f5b900}
+.admin-stat:nth-child(4){border-top-color:#a83224}
+.admin-stat strong{color:#123653;font-size:30px;letter-spacing:-.035em}
+.admin-panel-title{padding:16px 18px}
+.admin-panel-title h2{color:#123653}
+.admin-note{border-radius:9px;line-height:1.65}
+.admin-app .admin-table table{min-width:680px}
+.admin-pagination{border-color:var(--line)}
+.admin-app #adminDialog{border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 70px #08274738}
+.admin-dialog-header{background:#082747}
+.admin-dialog-footer{border-color:var(--line)}
+.admin-app #error{border:1px solid #eccbc5;border-left:4px solid #a83224;border-radius:10px;background:#fff4f1;color:#8c2e22}
+
+/* Supervisor tables and attendance entry stay usable on narrow screens. */
+.site-supervisor-app .workspace-header{min-height:60px}
+.site-supervisor-app .workspace-header .pill{background:#fff7db;color:#735408;border-color:#eddda9}
+.site-supervisor-app .nav-item{min-height:44px}
+.site-supervisor-app #scopeBar{align-items:center}
+.site-supervisor-app #content .card{overflow:hidden}
+.site-supervisor-app #content .card>div.overflow-x-auto{scrollbar-color:#a8bac8 #f4f7fa}
+.site-supervisor-app #content th{background:#f5f8fb}
+.site-supervisor-app .supervisor-dialog{border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 70px #08274738}
+.site-supervisor-app .supervisor-dialog>div:first-child{background:#082747}
+.site-supervisor-app .attendance-footer{border-color:var(--line)}
+
+/* HR tables, filters, and dialogs keep consistent spacing with Admin. */
+.hr-manager-app #tabs{gap:8px}
+.hr-manager-app #records>.card{overflow:hidden}
+.hr-manager-app #pagination{color:#596f80}
+.hr-manager-app #modal{border:1px solid var(--line);box-shadow:0 24px 70px #08274738}
+.hr-manager-app #modal>div:first-child{background:#082747}
+.hr-manager-app #operations>article{border:1px solid #e2eaf0;background:#f7f9fb}
+
+@media(max-width:1023px){.admin-app #mainContent{padding:24px 20px 34px}.admin-app #sidebar{box-shadow:12px 0 36px #08274730}}
+@media(max-width:639px){
+ .workforce-app #mainContent{padding:18px 14px 28px}
+ .workforce-app .workspace-header,.workforce-app .admin-topbar{min-height:58px;padding:8px 12px}
+ .workforce-app #mainContent>div:first-child{align-items:flex-start;gap:12px}
+ .workforce-app #mainContent>div:first-child>div:last-child{width:100%;display:flex;gap:8px}
+ .workforce-app #mainContent>div:first-child>div:last-child>.btn,.workforce-app #mainContent>div:first-child>div:last-child>.button{flex:1}
+ .workforce-app .card{border-radius:10px}
+ .admin-app #mainContent{padding:18px 14px 28px}
+ .admin-app .admin-page-heading{gap:12px}
+ .admin-app .admin-actions{width:100%}
+ .admin-app .admin-actions .button{flex:1}
+ .admin-topbar .pill{display:none}
+ .admin-app .admin-stat{padding:14px}
+ .admin-app .admin-stat strong{font-size:25px}
+ .admin-app .admin-pagination{align-items:center}
+ .site-supervisor-app #content .card{border-radius:10px}
+ .site-supervisor-app .attendance-footer{gap:8px}
+ .site-supervisor-app .attendance-footer .button{flex:1}
+}
+
 .session-message{transition:opacity .2s ease,transform .2s ease}.session-message.message-dismissed{opacity:0;transform:translateY(8px);pointer-events:none}
 .workforce-app .password-control{display:block;position:relative;margin-top:.35rem;min-width:0}
 .workforce-app .password-control input.field{padding-right:70px;margin-top:0;width:100%}
@@ -118,3 +212,90 @@
 .workforce-app .app-confirm-description{padding:24px;color:var(--ink);font-size:14px;line-height:1.8;overflow-wrap:anywhere}
 .workforce-app .app-confirm-actions{display:flex;justify-content:flex-end;gap:10px;padding:0 24px 24px}
 @media(max-width:639px){.workforce-app .app-confirm-actions button{flex:1;min-height:44px}}
+
+/* Keep the landing palette without turning every workspace surface blue. */
+.workforce-app{--bg:#f4f7fa;--panel:#fff;--ink:#17344d;--mute:#62778a;--line:#dce5ed;--steel:#082747;--hi:#f5b900;--navy:#082747;--deep:#082747;background:#f4f7fa;color:#17344d;color-scheme:light}
+.workforce-app .workspace-header,.workforce-app .admin-topbar{background:#fff;border-color:#dce5ed;color:#17344d;box-shadow:0 2px 10px #0827470a}
+.workforce-app .workspace-header p,.workforce-app .admin-topbar>span{color:#62778a}
+.workforce-app .workspace-header #breadcrumb,.workforce-app .admin-topbar>span:first-of-type{color:#17344d}
+.workforce-app .workspace-header .btn:not(.primary),.workforce-app .workspace-header .button:not(.primary),.workforce-app .admin-topbar .button:not(.primary){background:#fff;border-color:#dce5ed;color:#17344d}
+.workforce-app .workspace-header .btn:not(.primary):hover,.workforce-app .workspace-header .button:not(.primary):hover,.workforce-app .admin-topbar .button:not(.primary):hover{background:#f4f7fa;border-color:#b8c9d7;color:#082747}
+.workforce-app .workspace-header .badge.warn,.workforce-app .workspace-header .pill.warn,.workforce-app .admin-topbar .pill.warn{background:#fff5d6;border-color:#ecd78f;color:#765a09}
+.workforce-app #sidebar,.admin-app #sidebar{background:#082747;color:#fff}
+.workforce-app #sidebar .nav[aria-current=page],.workforce-app #sidebar .nav-item[aria-current=page],.admin-app #navigation .nav-item[aria-current=page]{background:#ffffff16;border-left-color:#f5b900;color:#fff}
+.workforce-app .btn.primary,.workforce-app .button.primary{background:#f5b900;border-color:#f5b900;color:#172b3d}
+.workforce-app .btn.primary:hover,.workforce-app .button.primary:hover{background:#ffd044;border-color:#ffd044;color:#172b3d}
+.workforce-app .admin-eyebrow,.workforce-app .eyebrow{color:#8b6a09}
+.workforce-app .card,.workforce-app .admin-stat{background:#fff;border-color:#dce5ed}
+.workforce-app #mainContent{background:#f4f7fa}
+.workforce-app :is(button,a,input,select,textarea):focus-visible{outline-color:#f5b900}
+.workforce-app #filters,.workforce-app .admin-search{gap:12px}
+.workforce-app .card h2,.workforce-app .admin-panel-title h2{color:#17344d}
+.workforce-app #sidebar .nav>svg,.workforce-app #sidebar .nav-item>svg{display:inline-flex;width:17px;height:17px;flex:none;color:currentColor}
+.workforce-app #sidebar .nav[aria-current=page]>svg,.workforce-app #sidebar .nav-item[aria-current=page]>svg{color:#f5b900}
+.workforce-app .icon-action{width:32px;min-width:32px;height:32px;min-height:32px;padding:5px;border-radius:7px}
+.workforce-app .icon-action svg{display:block;width:16px;height:16px;flex:none}
+.workforce-app .worker-row-actions{display:flex;align-items:center;gap:6px;width:auto;max-width:100%;flex-wrap:wrap}
+.workforce-app .worker-row-actions>*{width:auto;max-width:100%;}
+.workforce-app .worker-row-actions>.badge{font-size:10px;padding:3px 7px}
+.workforce-app .btn,.workforce-app .button{min-height:36px;padding:7px 11px}
+.workforce-app .icon-action{min-height:32px;padding:5px}
+.workforce-app .account-badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.workforce-app .account-badge svg{width:15px;height:15px;flex:none}
+.admin-app .admin-topbar .account-badge{display:inline-flex}
+.hr-manager-app #table th,.hr-manager-app #table td{padding:9px 12px;vertical-align:middle}
+.hr-manager-app #notificationPopup{inset:68px 20px auto auto;width:min(370px,calc(100vw - 24px));max-height:min(520px,calc(100dvh - 84px));border-color:#dce5ed;border-radius:12px;box-shadow:0 18px 48px #08274724}
+.hr-manager-app .notification-heading{padding:12px 14px;gap:10px}
+.hr-manager-app .notification-heading h2{font-size:15px}
+.hr-manager-app .notification-heading p{margin-top:2px;line-height:1.35}
+.hr-manager-app #notificationList{padding:10px;gap:7px}
+.hr-manager-app .notification-item{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;font-size:12px;line-height:1.45}
+.hr-manager-app .notification-item svg{flex:none;margin-top:1px;color:#4778a8}
+.hr-manager-app .notification-footer{padding:9px 10px}
+.hr-manager-app .workspace-header .account-badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hr-manager-app #fields .details-group{padding:14px 16px}
+.hr-manager-app #fields .details-group h3{margin-bottom:4px}
+@media(max-width:480px){.hr-manager-app .workspace-header .badge{display:inline-flex}.hr-manager-app .workspace-header .account-badge span{display:none}.hr-manager-app #notificationPopup{inset:64px 8px auto auto}}
+@media(max-width:639px){.admin-app .admin-topbar .account-badge span{display:none}.admin-app .admin-topbar .account-badge{padding:6px 8px}}
+
+/* Uniform, calm form dialogs across every workforce role. */
+.workforce-app dialog:not(.app-confirm-dialog){border:1px solid #d6e0e8;border-radius:12px;background:#fff;color:#17344d;box-shadow:0 24px 70px #0827472b;overflow:hidden}
+.workforce-app dialog:not(.app-confirm-dialog)::backdrop{background:#08274780;backdrop-filter:blur(2px)}
+.workforce-app.hr-manager-app #modal{width:min(720px,calc(100vw - 32px));max-width:720px;max-height:calc(100dvh - 32px)}
+.workforce-app.admin-app #adminDialog{width:min(660px,calc(100vw - 32px));max-width:660px;max-height:calc(100dvh - 32px)}
+.workforce-app.site-supervisor-app #attendanceDialog{width:min(680px,calc(100vw - 32px));max-width:680px;max-height:calc(100dvh - 32px)}
+.workforce-app.site-supervisor-app #workerDialog{width:min(560px,calc(100vw - 32px));max-width:560px;max-height:calc(100dvh - 32px)}
+.workforce-app dialog>div:first-child,.workforce-app .admin-dialog-header{padding:16px 20px;background:#082747;color:#fff}
+.workforce-app dialog>div:first-child h2,.workforce-app .admin-dialog-header h2{margin:0;font-size:18px;line-height:1.35;font-weight:700}
+.workforce-app.hr-manager-app #fields,.workforce-app .admin-form-fields,.workforce-app.site-supervisor-app .attendance-fields{padding:20px;gap:16px}
+.workforce-app.hr-manager-app #fields{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.workforce-app dialog label{display:block;min-width:0;color:#465d70;font-size:12px;line-height:1.45;font-weight:650}
+.workforce-app dialog .field,.workforce-app.hr-manager-app #fields .field{width:100%;min-height:40px;margin-top:6px;padding:8px 10px;border:1px solid #ccd9e4;border-radius:7px;background:#fff;color:#17344d;font-size:13px;line-height:1.4;box-shadow:none}
+.workforce-app dialog .field:focus,.workforce-app.hr-manager-app #fields .field:focus{border-color:#7e9bb3;outline:2px solid #d5e2ec;outline-offset:1px}
+.workforce-app dialog textarea.field,.workforce-app.hr-manager-app #fields textarea.field{min-height:84px;height:84px;resize:vertical}
+.workforce-app dialog .dt-picker{width:100%;min-height:40px;margin-top:6px;padding:3px 6px;gap:5px;border:1px solid #ccd9e4;border-radius:7px;background:#fff;color:#17344d}
+.workforce-app dialog .dt-picker .field,.workforce-app.hr-manager-app #fields .dt-picker .field{min-height:32px;margin:0;padding:5px 4px;border:0;background:transparent;font-size:13px}
+.workforce-app dialog .dt-calendar{min-width:30px;min-height:30px;padding:5px}
+.workforce-app dialog .dt-shortcut{min-height:30px;padding:5px 8px;border-radius:5px;background:#fff4d6;color:#735509;font-size:11px}
+.workforce-app dialog .dt-picker:has(input[name="date_of_birth"]) .dt-shortcut,.workforce-app dialog .dt-picker:has(input[name="expiration_date"]) .dt-shortcut,.workforce-app dialog .dt-picker:has(input[name="end_date"]) .dt-shortcut{display:none}
+.workforce-app dialog .dt-time .dt-time-parts select{min-height:32px;border:1px solid #e1e8ed;border-radius:5px;background:#f8fafb;font-size:12px}
+.workforce-app.hr-manager-app #form>div:last-child,.workforce-app .admin-dialog-footer,.workforce-app.site-supervisor-app .attendance-footer{position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;gap:9px;padding:12px 20px;margin:0;border-top:1px solid #e4ebf0;background:#fff}
+.workforce-app dialog .btn,.workforce-app dialog .button{min-height:36px;padding:7px 13px;border-radius:7px;font-size:12px}
+.workforce-app dialog .btn.primary,.workforce-app dialog .button.primary{font-weight:700}
+.workforce-app.hr-manager-app #formError:not(:empty),.workforce-app.admin-app #formError:not(:empty){margin:0 20px 12px;padding:10px 12px;border:1px solid #f1d3ce;border-radius:7px;background:#fff5f3;color:#923d31;font-size:12px;line-height:1.5}
+.workforce-app .dt-assignment-context,.workforce-app dialog .dt-form-guide{border:1px solid #e0e8ee;border-radius:8px;background:#f8fafb}
+.workforce-app dialog .dt-form-guide{padding:10px 12px;color:#566c7d;font-size:11px}
+.workforce-app dialog .dt-field-hint{color:#63798b;font-size:11px;line-height:1.5}
+.workforce-app .dt-picker{background:#fff;border-color:#cbd8e3;color:#17344d;box-shadow:0 1px 2px #08274708}
+.workforce-app .dt-picker:focus-within{outline:2px solid #c7d7e5;outline-offset:1px;border-color:#8da9bf}
+.workforce-app .dt-picker .field{background:transparent;color:#17344d}
+.workforce-app .dt-picker .field::placeholder{color:#8292a0}
+.workforce-app .dt-date input{font-variant-numeric:tabular-nums}
+.workforce-app .dt-calendar{color:#315a7b}
+.workforce-app .dt-shortcut{background:#fff5d6;color:#735408}
+.workforce-app .dt-shortcut:last-child{background:#f1f5f8;color:#536b7e}
+.workforce-app .dt-time .dt-time-parts select{background:#f7f9fb;border-color:#e0e7ed;color:#17344d}
+.workforce-app .dt-calendar-panel{border-color:#d5e0e8;color:#17344d;box-shadow:0 16px 44px #08274724}
+.workforce-app .dt-calendar-heading input,.workforce-app .dt-calendar-heading select{border-color:#cbd8e3;color:#17344d}
+.workforce-app .dt-calendar-day[aria-pressed=true]{background:#0b3768}
+@media(max-width:639px){.workforce-app.hr-manager-app #fields,.workforce-app .admin-form-fields,.workforce-app.site-supervisor-app .attendance-fields{grid-template-columns:minmax(0,1fr);padding:16px;gap:14px}.workforce-app.hr-manager-app #fields{grid-template-columns:minmax(0,1fr)}.workforce-app.hr-manager-app #modal>div:first-child,.workforce-app dialog>div:first-child,.workforce-app .admin-dialog-header{padding:14px 16px}.workforce-app.hr-manager-app #form>div:last-child,.workforce-app .admin-dialog-footer,.workforce-app.site-supervisor-app .attendance-footer{padding:11px 16px}.workforce-app dialog .field,.workforce-app.hr-manager-app #fields .field,.workforce-app dialog .dt-picker .field{font-size:16px}.workforce-app dialog .btn,.workforce-app dialog .button{min-height:40px}.workforce-app.hr-manager-app #fields .details-group{padding:12px}.workforce-app.hr-manager-app #fields .details-group>div{grid-template-columns:minmax(0,1fr)}}

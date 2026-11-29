@@ -30,7 +30,7 @@ loginForm.addEventListener("submit", event => {
   }
   loginSubmit.disabled = true;
   loginForm.setAttribute("aria-busy", "true");
-  submitText.textContent = "Signing in�";
+  submitText.textContent = "Signing in";
   status.textContent = "Signing in. Please wait.";
   spinner.hidden = false;
   arrow.hidden = true;

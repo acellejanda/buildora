@@ -41,7 +41,6 @@ import { personalSchedule, siteSchedule } from '../../controllers/workforce/sche
 import { personalAssignment, siteAssignment } from '../../controllers/workforce/assignmentController.js';
 import { personalSkill } from '../../controllers/workforce/skillController.js';
 import { personalReport, siteReport } from '../../controllers/workforce/reportController.js';
-import { inventory as inventoryController } from '../../controllers/workforce/inventoryController.js';
 import { fileURLToPath } from 'node:url';
 const router = express.Router();
 
@@ -78,12 +77,6 @@ router.use('/api/supervisor',supervisorRoutes);
 
 router.use(requireAuth);
 router.get('/api/notifications', allowRoles('HR Manager'), notifications);
-router.get('/api/inventory', allowRoles('HR Manager'), inventoryController.list);
-router.post('/api/inventory', allowRoles('HR Manager'), requireCsrf, inventoryController.save);
-router.put('/api/inventory/:id', allowRoles('HR Manager'), requireCsrf, inventoryController.save);
-router.get('/api/inventory/reservations', allowRoles('HR Manager'), inventoryController.reservations);
-router.post('/api/inventory/reservations', allowRoles('HR Manager'), requireCsrf, inventoryController.reserve);
-router.patch('/api/inventory/reservations/:id/release', allowRoles('HR Manager'), requireCsrf, inventoryController.release);
 router.get('/api/safety-reviews', allowRoles('HR Manager'), safetyReviews);
 router.post('/api/workers/:id/account', requirePermission('users.manage'), requireCsrf, createWorkerAccount);
 router.get('/api/workers/:id/schedule-assignments', allowRoles('HR Manager'), scheduleAssignments);

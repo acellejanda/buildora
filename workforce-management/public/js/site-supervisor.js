@@ -1,4 +1,4 @@
-import { createElement } from '/workforce/ui.js';
+import { createElement, confirmAction } from '/workforce/ui.js';
 import { formatClock, formatManilaTime, validateWorkTimes, syncDateTimePickers, validCalendarDate } from '/js/date-time.js';
 (() => {
     'use strict';
@@ -10,7 +10,8 @@ import { formatClock, formatManilaTime, validateWorkTimes, syncDateTimePickers, 
     function button(label,fn,primary=false){const b=make('button','button'+(primary?' primary':''),label);b.type='button';b.onclick=fn;return b;}
     let current=pages[location.hash.slice(1)]?location.hash.slice(1):'dashboard',tab='assignments',page=1,filters={},context=null,version=0,workerRequest=0,lastFocus=null,savingAttendance=false;
     const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-    const date=value=>value?new Date(String(value).slice(0,10)+'T00:00:00Z').toLocaleDateString('en-PH',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}):'—';
+    $('content').addEventListener('change',event=>{const form=event.target.closest('form.report-filter');if(!form)return;const from=form.elements.namedItem('from'),to=form.elements.namedItem('to'),day=today();to.max=day;from.max=to.value&&to.value<day?to.value:day;to.min=from.value||'';to.setCustomValidity(from.value&&to.value&&to.value<from.value?'End date must be on or after the start date.':'');});
+    const date=value=>value?new Date(String(value).slice(0,10)+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}):'—';
     const clock = formatClock;
     const time = formatManilaTime;
     const number=value=>Number(value).toLocaleString('en-PH',{maximumFractionDigits:2});
@@ -67,6 +68,8 @@ async function render(){const v=++version;$('error').classList.add('hidden');$('
       $('attendanceError').textContent='';
       try{
         const data=Object.fromEntries(new FormData(e.currentTarget));validateWorkTimes(data,'attendance');
+        const workerLabel=$('attendanceWorker').selectedOptions[0]?.textContent||'selected worker';
+        if(!(await confirmAction(`Submit ${data.attendance_status} attendance for ${workerLabel} on ${data.attendance_date}? HR will review this record.`,{title:'Submit attendance?',confirmText:'Submit'})))return;
         savingAttendance=true;updateSaveAttendance();$('saveAttendance').textContent='Submitting...';$('attendanceForm').setAttribute('aria-busy','true');$('closeAttendance').disabled=$('cancelAttendance').disabled=true;
         const r=await api('attendance?'+query(),'POST',data);
         savingAttendance=false;close('attendanceDialog');toast(r.message);await render();

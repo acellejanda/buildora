@@ -1,5 +1,7 @@
 // Shared keyboard navigation and table access for all workforce dashboards.
 const $=id=>document.getElementById(id);
+const adminDate=$('adminHeaderDate');
+if(adminDate){const updateDate=()=>{adminDate.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Manila',month:'short',day:'numeric',year:'numeric'}).format(new Date());};updateDate();setInterval(updateDate,60000);}
 const main=$('mainContent'),sidebar=$('sidebar'),menu=$('menu');
 if(main){
  if(!document.querySelector('a[href="#mainContent"]')){const skip=document.createElement('a');skip.href='#mainContent';skip.className='workspace-skip';skip.textContent='Skip to main content';document.body.prepend(skip);}

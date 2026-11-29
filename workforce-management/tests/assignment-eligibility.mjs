@@ -31,7 +31,7 @@ const restore = [];
 function stub(object, key, replacement) {
   const original = object[key]; restore.push(() => { object[key] = original; }); object[key] = replacement;
 }
-let inspection = 'Passed', certificates = [valid], writes = 0, lastQuery = '';
+let inspection = 'Passed', certificates = [valid], duplicateAssignment = false, writes = 0, lastQuery = '';
 const transaction = { LOCK: { UPDATE: 'UPDATE' } };
 const record = { id: 1, worker_id: 2, async update(data) { writes++; return { toJSON: () => data }; } };
 const response = () => ({ code: 200, status(code) { this.code = code; return this; }, json(body) { this.body = body; return this; } });
@@ -53,12 +53,20 @@ try {
     if (sql.includes('FROM projects')) return [{ id: 4, project_status: 'Ongoing' }];
     if (sql.includes('FROM safety_inspections')) { lastQuery = sql; return inspection ? [{ inspection_status: inspection }] : []; }
     if (sql.includes('FROM worker_certifications')) return certificates;
+    if (sql.includes('FROM worker_assignments')) return duplicateAssignment ? [{ id: 9 }] : [];
     throw Error('Unexpected query');
   });
   // Use non-expiring certificates so the controller test is independent of today's date.
   certificates = [{ ...valid, issue_date: '2020-01-01', expiration_date: null }];
   assert.equal((await save()).body.success, true);
   assert.match(lastQuery, /ORDER BY inspection_date DESC, id DESC LIMIT 1 FOR UPDATE/);
+  duplicateAssignment = true;
+  const writesBeforeDuplicate = writes;
+  const duplicate = await save();
+  assert.equal(duplicate.code, 409);
+  assert.match(duplicate.body.message, /active assignment to this project/);
+  assert.equal(writes, writesBeforeDuplicate);
+  duplicateAssignment = false;
   for (const failed of [null, 'Pending', 'Failed', 'Needs Improvement']) {
     inspection = failed;
     assert.equal((await save()).code, 409);

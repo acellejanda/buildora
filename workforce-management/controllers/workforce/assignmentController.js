@@ -10,9 +10,15 @@ export const assignments = resource(Model,async(b,req,row)=>{
   const assignment_status=choice(b.assignment_status,['Assigned','In Progress','Completed','Cancelled'],'assignment status');
   if(['Assigned','In Progress'].includes(assignment_status) && ['Completed','Cancelled'].includes(project.project_status)) throw problem('Cannot assign workers to a closed project.',409);
   const assignment_date=date(b.assignment_date,'assignment date'), start_date=date(b.start_date,'start date'),end_date=date(b.end_date,'end date',true);
+  if(assignment_date>supervisorApi.manilaDate()) throw problem('Assignment date cannot be in the future.');
   if(end_date && end_date<start_date) throw problem('End date cannot precede start date.');
   if (['Assigned','In Progress'].includes(assignment_status)) {
     await requireAssignmentEligibility(worker_id, project_id, start_date, req.workforceTransaction);
+    const overlapParams={worker:worker_id,project:project_id,start:start_date,end:end_date||'9999-12-31',...(row?{assignment:row.id}:{})};
+    const [overlap]=await select(`SELECT id FROM worker_assignments WHERE worker_id=:worker AND project_id=:project
+      AND assignment_status IN ('Assigned','In Progress') AND start_date<=:end
+      AND (end_date IS NULL OR end_date>=:start) ${row?'AND id<>:assignment':''} LIMIT 1 FOR UPDATE`,overlapParams,req.workforceTransaction);
+    if(overlap) throw problem('This worker already has an active assignment to this project during those dates.',409);
   }
   return {worker_id,project_id,assignment_date,start_date,end_date,assignment_status,notes:text(b.notes,'Notes'),...(!row?{assigned_by:req.currentUser.id}:{})};
 },{enrich:async rows=>{

@@ -29,18 +29,14 @@ router.all("/register", (req, res) => {
 });
 
 // =====================================
-// DEFAULT HOME PAGE
+// PUBLIC LANDING PAGE
 // =====================================
 
 router.get("/", (req, res) => {
-
-  // Already logged in.
-  if (req.currentUser) {
-    return res.redirect("/dashboard");
-  }
-
-  // Not logged in.
-  return res.redirect("/login");
+  // Keep the public landing page available whether or not a session exists.
+  return res.set("Cache-Control", "no-store").render("home", {
+    title: "BUILDORA | Workforce management"
+  });
 });
 
 // =====================================

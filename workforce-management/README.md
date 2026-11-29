@@ -148,20 +148,6 @@ tests do not leave an administrator behind or change existing role-permission gr
 
 HR reviews attendance and maintains worker records. Workers can read only their own records through `workers.user_id`. Supervisors require current `project_supervisors` links and valid worker/project assignment dates. Missing relationships are shown in the dashboards without substituting fake data. Attendance submissions and logout retain session-bound CSRF protection.
 
-### Stock levels and manual reservations
-
-The HR Manager workspace includes a stock ledger with item SKU, category, unit,
-on-hand quantity, and low-stock threshold. Active reservations reduce the
-available quantity. HR can reserve stock for a project/work area and release an
-active reservation later; concurrent reservations lock the stock item so the
-available quantity cannot be overbooked. Stock cannot be edited below its
-currently reserved quantity.
-
-To enable this add-on, run `scripts/inventory-schema.sql` once against the
-configured `buildora_system` database. This creates only the two inventory
-tables and does not touch workforce records. The feature is available at
-**Stock & reservations** in the HR Manager workspace.
-
 ### Worker login provisioning
 
 The Workers page shows **Account Linked** for profiles with `user_id`. For unlinked

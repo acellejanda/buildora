@@ -15,7 +15,12 @@ export const workerSkills=resource(Model,async(b,req,row)=>{
 export const certifications=resource(Certification,async(b,req)=>{
   const issue_date=date(b.issue_date,'issue date'),expiration_date=date(b.expiration_date,'expiration date',true);
   if(expiration_date && expiration_date<issue_date) throw problem('Expiration cannot precede issue date.');
-  return {worker_id:await worker(b.worker_id,false,req.workforceTransaction),certification_name:text(b.certification_name,'Certification name',150,true),certificate_number:text(b.certificate_number,'Certificate number',100),issuing_organization:text(b.issuing_organization,'Issuing organization',150),issue_date,expiration_date,certification_status:choice(b.certification_status,['Active','Expired','Revoked'],'certification status'),remarks:text(b.remarks,'Remarks')};
+  const certification_status=choice(b.certification_status,['Active','Expired','Revoked'],'certification status');
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  if(issue_date>today) throw problem('Issue date cannot be in the future.');
+  if(certification_status==='Active'&&expiration_date&&expiration_date<today) throw problem('An expired qualification cannot be marked Active.');
+  if(certification_status==='Expired'&&(!expiration_date||expiration_date>=today)) throw problem('Mark a qualification Expired only when its expiration date has passed.');
+  return {worker_id:await worker(b.worker_id,false,req.workforceTransaction),certification_name:text(b.certification_name,'Certification name',150,true),certificate_number:text(b.certificate_number,'Certificate number',100),issuing_organization:text(b.issuing_organization,'Issuing organization',150),issue_date,expiration_date,certification_status,remarks:text(b.remarks,'Remarks')};
 },{enrich:workerNames});
 
 // Worker account endpoints.

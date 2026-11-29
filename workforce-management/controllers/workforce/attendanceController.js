@@ -108,6 +108,11 @@ function validateInput(body) {
     throw new Error("Valid attendance date is required.");
   }
 
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+  if (date > today) throw new Error("Attendance cannot be recorded for a future date.");
+
   if (!STATUSES.includes(status)) {
     throw new Error("Invalid attendance status.");
   }
@@ -130,6 +135,10 @@ function validateInput(body) {
         "Absent and On Leave records cannot have work hours."
       );
     }
+  }
+
+  if (["Present", "Late", "Half Day"].includes(status) && (!timeIn || !timeOut)) {
+    throw new Error("Time In and Time Out are required for this attendance status.");
   }
 
   let totalHours = 0;

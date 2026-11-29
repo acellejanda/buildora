@@ -34,7 +34,7 @@ import { formatClock, formatManilaTime } from '/js/date-time.js';
     let current = paths[location.hash.slice(1)] ? location.hash.slice(1) : 'dashboard';
     let identity = null, selected = '', page = 1, filters = {}, requestId = 0;
     const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Manila', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
-    const date = value => value ? new Date(String(value).slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-PH', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+    const date = value => value ? new Date(String(value).slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }) : '—';
     const time = formatManilaTime;
     const clock = formatClock;
     const number = value => Number(value).toLocaleString('en-PH', { maximumFractionDigits: 2 });

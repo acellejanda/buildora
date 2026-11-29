@@ -7,3 +7,12 @@
 .role-notification-panel button:focus-visible,.role-notification-bell:focus-visible{outline:3px solid #FBBF24;outline-offset:2px}
 .role-notification-alert{position:fixed;z-index:70;top:76px;right:20px;width:min(360px,calc(100vw - 40px));padding:16px;border:1px solid #dce5ef;border-left:4px solid #F97316;border-radius:12px;background:white;color:#0B3768;box-shadow:0 12px 36px #08274730}.role-notification-alert p{margin:12px 0;line-height:1.5}
 .role-notification-control{padding:6px 10px;border:1px solid #c4d3e3;border-radius:6px;background:white;color:#0B3768;cursor:pointer}.role-notification-control:disabled{opacity:.45;cursor:default}
+.workforce-app .role-notification-bell,.workforce-app .header-bell{width:38px;height:38px;min-width:38px;min-height:38px;padding:0;border:1px solid #cbd8e3;border-radius:9px;background:#fff;color:#0b3768;box-shadow:0 1px 2px #0827470a}
+.workforce-app .role-notification-bell:hover,.workforce-app .header-bell:hover{background:#f7f9fb;border-color:#aebfce}
+.workforce-app .role-notification-count,.workforce-app #notificationCount{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;border:1px solid #fff;border-radius:999px;background:#f97316;color:#082747;font-size:10px;line-height:1;font-weight:700}
+.workforce-app .role-notification-count[hidden],.workforce-app #notificationCount[hidden]{display:none}
+.workforce-app .header-date{white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums;color:#62778a}
+.workforce-app .workspace-header .account-badge,.workforce-app .admin-topbar .account-badge{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;padding:6px 10px;border:1px solid #ecd78f;border-radius:999px;background:#fff5d6;color:#735408;white-space:nowrap;font-size:12px}
+.workforce-app .workspace-header .account-badge svg,.workforce-app .admin-topbar .account-badge svg{flex:none}
+.workforce-app .admin-topbar .header-date{margin-left:auto}
+@media(max-width:639px){.workforce-app .workspace-header .header-date{display:none}.workforce-app .workspace-header .account-badge{display:inline-flex}.workforce-app .workspace-header .account-badge span{display:none}.workforce-app .admin-topbar .header-date{display:none}}

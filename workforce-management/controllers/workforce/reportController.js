@@ -7,6 +7,7 @@ export const reports=endpoint(async(req,res)=>{
   const from=date(req.query.from||today.slice(0,7)+'-01','start date');
   const to=date(req.query.to||today,'end date');
   if(from>to) throw problem('Start date cannot follow end date.');
+  if(to>today) throw problem('Report end date cannot be in the future.');
   const [workforce,attendance,daily,operations]=await Promise.all([
     select('SELECT employment_type, employment_status, COUNT(*) AS total FROM workers GROUP BY employment_type, employment_status'),
     select('SELECT attendance_status, verification_status, COUNT(*) AS total, COALESCE(SUM(total_work_hours),0) AS hours FROM attendance WHERE attendance_date BETWEEN :from AND :to GROUP BY attendance_status,verification_status',{from,to}),
@@ -65,6 +66,7 @@ const dashboard = endpoint(['project_id'], async (req, res, p) => {
 const reports = endpoint(['project_id','from','to'],async(req,res,p)=>{
   p.from=req.query.from?date(req.query.from):p.today.slice(0,7)+'-01';p.to=req.query.to?date(req.query.to):p.today;
   if(p.from>p.to)throw failure('Start date cannot follow end date.');
+  if(p.to>p.today)throw failure('Report end date cannot be in the future.');
   const condition=`a.attendance_date BETWEEN :from AND :to AND ${workerScope('a.worker_id','a.attendance_date')}`;
   const [attendance,daily,progress]=await Promise.all([
     select(`SELECT a.attendance_status,a.verification_status,COUNT(*) AS records,COALESCE(SUM(a.total_work_hours),0) AS recorded_hours FROM attendance a WHERE ${condition} GROUP BY a.attendance_status,a.verification_status ORDER BY a.attendance_status,a.verification_status`,p),

@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="/css/workforce-utilities.css"><link rel="stylesheet" href="/css/date-time.css">
   <link rel="stylesheet" href="/css/workforce-theme.css"><link rel="stylesheet" href="/css/admin.css">
   <script type="module" src="/js/admin.js"></script>
-<link rel="stylesheet" href="/css/role-notifications.css"><script type="module" src="/js/role-notifications.js"></script><link rel="stylesheet" href="/css/workspace-polish.css"><script type="module" src="/js/workspace-experience.js"></script><link rel="stylesheet" href="/css/workforce-reference.css?v=7"></head>
+<link rel="stylesheet" href="/css/role-notifications.css"><script type="module" src="/js/role-notifications.js"></script><link rel="stylesheet" href="/css/workforce-reference.css?v=8"><link rel="stylesheet" href="/css/workspace-polish.css?v=8"><script type="module" src="/js/workspace-experience.js"></script></head>
 <body data-notification-endpoint="/admin/api/notifications" data-notification-host=".admin-topbar" class="workforce-app admin-app">
   <input id="csrf" type="hidden" value="{{csrfToken}}">
   <a class="admin-skip" href="#mainContent">Skip to content</a>
@@ -25,9 +25,9 @@
     <div class="admin-account"><strong>{{name}}</strong><span>System Administrator</span><form action="/logout" method="POST"><input type="hidden" name="_csrf" value="{{csrfToken}}"><button type="submit">Sign out &rarr;</button></form></div>
   </aside>
   <div class="admin-frame">
-    <header class="admin-topbar"><button id="menu" type="button" class="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><span>BUILDORA / Administration</span><span class="pill warn">System Administrator</span></header>
+    <header class="admin-topbar"><button id="menu" type="button" class="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">&#9776;</button><span id="adminHeaderDate" class="header-date"></span><span class="pill warn account-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>System Administrator</span></span></header>
     <main id="mainContent" tabindex="-1">
-      <div class="admin-page-heading"><div><p class="admin-eyebrow">ACCOUNT ACCESS &amp; CONTROL</p><h1 id="pageTitle" tabindex="-1">Dashboard</h1><p id="pageDescription"></p></div><div class="admin-actions"><button id="refresh" class="button" type="button">Refresh</button><button id="createUser" class="button primary" type="button" hidden>+ Create account</button></div></div>
+      <div class="admin-page-heading"><div><h1 id="pageTitle" tabindex="-1">Dashboard</h1><p id="pageDescription"></p></div><div class="admin-actions"><button id="refresh" class="button" type="button">Refresh</button><button id="createUser" class="button primary" type="button" hidden>+ Create account</button></div></div>
       <p id="error" role="alert" hidden></p>
       <div id="content" aria-live="polite" aria-busy="true"></div>
       <footer>BUILDORA &middot; Workforce Administration &middot; Asia/Manila</footer>

@@ -59,6 +59,10 @@ const isValidDate = value => {
   );
 };
 
+const manilaToday = () => new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Manila", year: "numeric", month: "2-digit", day: "2-digit"
+}).format(new Date());
+
 const validId = value => {
   const id = Number(value);
 
@@ -111,10 +115,21 @@ const validateWorker = (body = {}) => {
     };
   }
 
+  if (data.contact_number) {
+    const digits = data.contact_number.replace(/\D/g, "");
+    if (!/^\+?[0-9][0-9 ()-]*$/.test(data.contact_number) || digits.length < 7 || digits.length > 15) {
+      return { error: "Enter a valid contact number with 7 to 15 digits." };
+    }
+  }
+
   if (!isValidDate(data.hire_date)) {
     return {
       error: "A valid hire date is required."
     };
+  }
+
+  if (data.hire_date > manilaToday()) {
+    return { error: "Hire date cannot be in the future." };
   }
 
   if (
@@ -124,6 +139,14 @@ const validateWorker = (body = {}) => {
     return {
       error: "Invalid date of birth."
     };
+  }
+
+  if (data.date_of_birth && data.date_of_birth > manilaToday()) {
+    return { error: "Date of birth cannot be in the future." };
+  }
+
+  if (data.date_of_birth && data.date_of_birth > data.hire_date) {
+    return { error: "Date of birth must be before the hire date." };
   }
 
   if (
