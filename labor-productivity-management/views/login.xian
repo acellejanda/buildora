@@ -789,8 +789,22 @@
 
         // Redirect based on the role determined
         // by the existing backend.
+        //
+        // The backend reports the dashboard path inside this module
+        // (e.g. "/productivity/manager"). nginx serves the module under
+        // /productivity/ and may already add that prefix, so the value
+        // can arrive doubled. Validate the module-internal path and
+        // build the browser URL from this page's module base instead.
 
-        const redirect = result.redirect;
+        const reportedPath = result.redirect;
+
+        const dashboardPath =
+          typeof reportedPath === "string"
+            ? reportedPath.replace(
+                /^\/productivity\/productivity\//,
+                "/productivity/"
+              )
+            : reportedPath;
 
         const allowedPaths = [
           "/productivity/manager",
@@ -798,17 +812,20 @@
           "/productivity/worker"
         ];
 
-        if (
-          typeof redirect !== "string" ||
-          !allowedPaths.includes(redirect)
-        ) {
+        if (!allowedPaths.includes(dashboardPath)) {
           throw new Error(
             "Login succeeded, but the dashboard " +
             "redirect is missing or invalid."
           );
         }
 
-        window.location.assign(redirect);
+        // Login page is served at <module base>/login.
+        const moduleBase = window.location.pathname.replace(
+          /\/login\/?$/,
+          ""
+        );
+
+        window.location.assign(moduleBase + dashboardPath);
 
       } catch (error) {
         showError(
