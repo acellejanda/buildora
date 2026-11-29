@@ -1,0 +1,1 @@
+Password eye fix: the login template already had the toggle button and eye icons, but public/js/login.js did not attach a click handler. The handler now toggles password/text and synchronizes icon, aria-label and aria-pressed. No database, login API, or other team module was modified. Browser test and live database testing are not available in this environment.
